@@ -1,0 +1,416 @@
+settings : Namespace(ckpt_path='../Checkpoints/', log_path='../Results', load_pth_path=None, points_save_path=None, view_groups_attention_path=None, dataset='tcga_luad', modalities='all', debug_mode=False, fold=0, do_mixup=False, knowledge_source='kimi', use_medical_knowledge=True, knowledge_type='all', model_task='tcga_luad', decode_task='surv_pred', image_aggregater='panther', fusion_type='medkgat_fusion', with_multimodal_align=False, with_multimodal_vib=False, num_layers=3, kl_loss_weight=7, runs_id='tcga_luad_run013', acc_step=1, gpu_id='0', seed=109, learning_rate=5e-05, weight_decay=0.0001, num_epochs=60, batch_size=64, optimizer='AdamW', scheduler='CosineAnnealingLR', use_amp=False, use_ddp=False, freezed_backbone=False, finetune=False, continue_training=False, draw_kaplan_meier=False)
+valid epoch_0 : {'loss_total_loss_valid': 28.29154257340865, 'loss_fusion_loss_valid': 27.01341334256259, 'loss_task_loss_valid': 1.2781290411949158, 'loss_fusion_temperature_valid': 33.333335876464844, 'loss_fusion_target_probs_valid': [0.05267937176606872, 0.3850157884034244, 0.028614584102549336, 0.3317933407696811, 0.025033730209212412, 0.17686316777359357]}
+metrics : {'C-Index_valid': 0.5302175664786463, 'C-Index-IPCW_valid': 0.49637662373996133}
+test epoch_0 : {'loss_total_loss_test': 28.639013637195934, 'loss_fusion_loss_test': 27.318741191517223, 'loss_task_loss_test': 1.320272234353152, 'loss_fusion_temperature_test': 33.333335876464844, 'loss_fusion_target_probs_test': [0.05325485596602613, 0.4013397693634033, 0.028449553657661785, 0.35812765088948334, 0.01820583916692571, 0.1406223066151142]}
+metrics : {'C-Index_test': 0.49559748427672956, 'C-Index-IPCW_test': 0.5051321709188125}
+Best Score : 0
+Best Metrics : {}
+train epoch_1 : {'loss_total_loss_train': 8.60469000680106, 'loss_fusion_loss_train': 4.939126253128052, 'loss_task_loss_train': 3.665563668523516, 'loss_fusion_temperature_train': 33.3269408089774, 'loss_fusion_target_probs_train': [0.11682052151965243, 0.1765641844831407, 0.17657166027597018, 0.12645568146503397, 0.26108644902706146, 0.14250147489032575]}
+metrics : {'C-Index_train': 0.5719196531643621, 'C-Index-IPCW_train': 0.5821322107612111}
+valid epoch_1 : {'loss_total_loss_valid': 4.251094362952492, 'loss_fusion_loss_valid': 2.9653203053907915, 'loss_task_loss_valid': 1.2857740358872847, 'loss_fusion_temperature_valid': 33.32276153564453, 'loss_fusion_target_probs_valid': [0.05267937176606872, 0.3850157884034244, 0.028614584102549336, 0.3317933407696811, 0.025033730209212412, 0.17686316777359357]}
+metrics : {'C-Index_valid': 0.5616438356164384, 'C-Index-IPCW_valid': 0.5585597053937492}
+test epoch_1 : {'loss_total_loss_test': 3.9839565320448442, 'loss_fusion_loss_test': 2.683996330608021, 'loss_task_loss_test': 1.2999602393670515, 'loss_fusion_temperature_test': 33.32276153564453, 'loss_fusion_target_probs_test': [0.05325485596602613, 0.4013397693634033, 0.028449553657661785, 0.35812765088948334, 0.01820583916692571, 0.1406223066151142]}
+metrics : {'C-Index_test': 0.6716981132075471, 'C-Index-IPCW_test': 0.6227391893231747}
+Best Score : 0
+Best Metrics : {}
+train epoch_2 : {'loss_total_loss_train': 5.001968792506626, 'loss_fusion_loss_train': 1.5300808038030351, 'loss_task_loss_train': 3.471887946128845, 'loss_fusion_temperature_train': 33.321568080357146, 'loss_fusion_target_probs_train': [0.13140924521056668, 0.1742461202000933, 0.19055311009287834, 0.18188472258459246, 0.18576530653185078, 0.13614147023430892]}
+metrics : {'C-Index_train': 0.6839293501962495, 'C-Index-IPCW_train': 0.7193903853062835}
+valid epoch_2 : {'loss_total_loss_valid': 3.963233470916748, 'loss_fusion_loss_valid': 2.6037874438545923, 'loss_task_loss_valid': 1.3594460920854048, 'loss_fusion_temperature_valid': 33.32040786743164, 'loss_fusion_target_probs_valid': [0.05267937176606872, 0.3850157884034244, 0.028614584102549336, 0.3317933407696811, 0.025033730209212412, 0.17686316777359357]}
+metrics : {'C-Index_valid': 0.5527800161160354, 'C-Index-IPCW_valid': 0.5460693259652073}
+test epoch_2 : {'loss_total_loss_test': 3.5808132995258677, 'loss_fusion_loss_test': 2.3169596303593027, 'loss_task_loss_test': 1.2638536800037732, 'loss_fusion_temperature_test': 33.32040786743164, 'loss_fusion_target_probs_test': [0.05325485596602613, 0.4013397693634033, 0.028449553657661785, 0.35812765088948334, 0.01820583916692571, 0.1406223066151142]}
+metrics : {'C-Index_test': 0.6874213836477987, 'C-Index-IPCW_test': 0.6440997591340941}
+Best Score : 0
+Best Metrics : {}
+train epoch_3 : {'loss_total_loss_train': 4.552206005368914, 'loss_fusion_loss_train': 1.264802724123001, 'loss_task_loss_train': 3.2874033451080322, 'loss_fusion_temperature_train': 33.32004138401577, 'loss_fusion_target_probs_train': [0.14847995886313065, 0.13601431636405842, 0.15386259076850756, 0.15567648437406337, 0.14285745032663857, 0.2631091776170901]}
+metrics : {'C-Index_train': 0.7161437623457582, 'C-Index-IPCW_train': 0.7607650760010995}
+valid epoch_3 : {'loss_total_loss_valid': 4.224652312018654, 'loss_fusion_loss_valid': 2.6907579573717983, 'loss_task_loss_valid': 1.5338943939317355, 'loss_fusion_temperature_valid': 33.31969451904297, 'loss_fusion_target_probs_valid': [0.05267937176606872, 0.3850157884034244, 0.028614584102549336, 0.3317933407696811, 0.025033730209212412, 0.17686316777359357]}
+metrics : {'C-Index_valid': 0.5527800161160354, 'C-Index-IPCW_valid': 0.5718299453745227}
+test epoch_3 : {'loss_total_loss_test': 3.5728775804693047, 'loss_fusion_loss_test': 2.23556911945343, 'loss_task_loss_test': 1.33730840141123, 'loss_fusion_temperature_test': 33.31969451904297, 'loss_fusion_target_probs_test': [0.05325485596602613, 0.4013397693634033, 0.028449553657661785, 0.35812765088948334, 0.01820583916692571, 0.1406223066151142]}
+metrics : {'C-Index_test': 0.6836477987421383, 'C-Index-IPCW_test': 0.635269765209854}
+Best Score : 0
+Best Metrics : {}
+train epoch_4 : {'loss_total_loss_train': 4.029213343347822, 'loss_fusion_loss_train': 0.9975332064288003, 'loss_task_loss_train': 3.031680158206395, 'loss_fusion_temperature_train': 33.31938634599958, 'loss_fusion_target_probs_train': [0.1653827406199915, 0.08901702020583409, 0.1953428459486791, 0.14940008002200297, 0.16808625124394894, 0.23277104838884302]}
+metrics : {'C-Index_train': 0.7833175136605013, 'C-Index-IPCW_train': 0.8180440349073037}
+valid epoch_4 : {'loss_total_loss_valid': 4.403575962240046, 'loss_fusion_loss_valid': 2.9592612873424184, 'loss_task_loss_valid': 1.4443147101185538, 'loss_fusion_temperature_valid': 33.318992614746094, 'loss_fusion_target_probs_valid': [0.05267937176606872, 0.3850157884034244, 0.028614584102549336, 0.3317933407696811, 0.025033730209212412, 0.17686316777359357]}
+metrics : {'C-Index_valid': 0.556809024979855, 'C-Index-IPCW_valid': 0.5894709616919791}
+test epoch_4 : {'loss_total_loss_test': 3.7595469518141313, 'loss_fusion_loss_test': 2.432476141236045, 'loss_task_loss_test': 1.327070799740878, 'loss_fusion_temperature_test': 33.318992614746094, 'loss_fusion_target_probs_test': [0.05325485596602613, 0.4013397693634033, 0.028449553657661785, 0.35812765088948334, 0.01820583916692571, 0.1406223066151142]}
+metrics : {'C-Index_test': 0.6924528301886792, 'C-Index-IPCW_test': 0.6334416113834093}
+Best Score : 0
+Best Metrics : {}
+train epoch_5 : {'loss_total_loss_train': 3.6489464725766863, 'loss_fusion_loss_train': 0.8554619082382747, 'loss_task_loss_train': 2.7934846111706326, 'loss_fusion_temperature_train': 33.3186765398298, 'loss_fusion_target_probs_train': [0.11506422509306244, 0.11773436170603548, 0.16751853083925589, 0.14647320385224052, 0.22295010023351228, 0.230259551666677]}
+metrics : {'C-Index_train': 0.840072727739155, 'C-Index-IPCW_train': 0.8710075822740688}
+valid epoch_5 : {'loss_total_loss_valid': 5.203101114793257, 'loss_fusion_loss_valid': 3.3111902583729136, 'loss_task_loss_valid': 1.8919108469377866, 'loss_fusion_temperature_valid': 33.318359375, 'loss_fusion_target_probs_valid': [0.05267937176606872, 0.3850157884034244, 0.028614584102549336, 0.3317933407696811, 0.025033730209212412, 0.17686316777359357]}
+metrics : {'C-Index_valid': 0.5592264302981467, 'C-Index-IPCW_valid': 0.5910290422692255}
+test epoch_5 : {'loss_total_loss_test': 4.554945685646751, 'loss_fusion_loss_test': 2.836079380728982, 'loss_task_loss_test': 1.7188662398945203, 'loss_fusion_temperature_test': 33.318359375, 'loss_fusion_target_probs_test': [0.05325485596602613, 0.4013397693634033, 0.028449553657661785, 0.35812765088948334, 0.01820583916692571, 0.1406223066151142]}
+metrics : {'C-Index_test': 0.6842767295597484, 'C-Index-IPCW_test': 0.6179360623704335}
+Best Score : 0
+Best Metrics : {}
+train epoch_6 : {'loss_total_loss_train': 3.4685867684228078, 'loss_fusion_loss_train': 0.8060823806694576, 'loss_task_loss_train': 2.662504349436079, 'loss_fusion_temperature_train': 33.318154743739534, 'loss_fusion_target_probs_train': [0.1697494011771466, 0.2017421673185059, 0.10609444822849971, 0.19848072023264, 0.11476482544094324, 0.20916840766689607]}
+metrics : {'C-Index_train': 0.8707832020728047, 'C-Index-IPCW_train': 0.8930225366019432}
+valid epoch_6 : {'loss_total_loss_valid': 4.2750021544369785, 'loss_fusion_loss_valid': 2.805682669986378, 'loss_task_loss_valid': 1.4693194993517615, 'loss_fusion_temperature_valid': 33.31794357299805, 'loss_fusion_target_probs_valid': [0.05267937176606872, 0.3850157884034244, 0.028614584102549336, 0.3317933407696811, 0.025033730209212412, 0.17686316777359357]}
+metrics : {'C-Index_valid': 0.5761482675261885, 'C-Index-IPCW_valid': 0.5983873419471996}
+test epoch_6 : {'loss_total_loss_test': 3.6653730435804888, 'loss_fusion_loss_test': 2.2531010887839575, 'loss_task_loss_test': 1.412271960215135, 'loss_fusion_temperature_test': 33.31794357299805, 'loss_fusion_target_probs_test': [0.05325485596602613, 0.4013397693634033, 0.028449553657661785, 0.35812765088948334, 0.01820583916692571, 0.1406223066151142]}
+metrics : {'C-Index_test': 0.679874213836478, 'C-Index-IPCW_test': 0.6045856646906911}
+Best Score : 0
+Best Metrics : {}
+train epoch_7 : {'loss_total_loss_train': 3.3574118614196777, 'loss_fusion_loss_train': 0.7817894688674382, 'loss_task_loss_train': 2.5756224308695113, 'loss_fusion_temperature_train': 33.317868096487864, 'loss_fusion_target_probs_train': [0.10031951910683087, 0.18126162660441228, 0.16619285568594933, 0.1936926219745406, 0.1973208331369928, 0.16121250790144717]}
+metrics : {'C-Index_train': 0.8960326825889536, 'C-Index-IPCW_train': 0.9122520284134349}
+valid epoch_7 : {'loss_total_loss_valid': 4.121137640692971, 'loss_fusion_loss_valid': 2.7332135330546987, 'loss_task_loss_valid': 1.387924159115011, 'loss_fusion_temperature_valid': 33.317626953125, 'loss_fusion_target_probs_valid': [0.05267937176606872, 0.3850157884034244, 0.028614584102549336, 0.3317933407696811, 0.025033730209212412, 0.17686316777359357]}
+metrics : {'C-Index_valid': 0.5938759065269944, 'C-Index-IPCW_valid': 0.6298038235622032}
+test epoch_7 : {'loss_total_loss_test': 3.5843505425886675, 'loss_fusion_loss_test': 2.219537702473727, 'loss_task_loss_test': 1.3648128346963362, 'loss_fusion_temperature_test': 33.317626953125, 'loss_fusion_target_probs_test': [0.05325485596602613, 0.4013397693634033, 0.028449553657661785, 0.35812765088948334, 0.01820583916692571, 0.1406223066151142]}
+metrics : {'C-Index_test': 0.6880503144654088, 'C-Index-IPCW_test': 0.6081762224433546}
+Best Score : 0
+Best Metrics : {}
+train epoch_8 : {'loss_total_loss_train': 3.140704393386841, 'loss_fusion_loss_train': 0.7408465785639626, 'loss_task_loss_train': 2.3998578020504544, 'loss_fusion_temperature_train': 33.317464283534456, 'loss_fusion_target_probs_train': [0.27118702113096205, 0.19036411487364344, 0.1748814381925123, 0.07611707498186401, 0.1416644513207887, 0.14578586717003159]}
+metrics : {'C-Index_train': 0.9116813319309407, 'C-Index-IPCW_train': 0.9271460222044366}
+valid epoch_8 : {'loss_total_loss_valid': 4.661423899910667, 'loss_fusion_loss_valid': 3.0494046969847246, 'loss_task_loss_valid': 1.6120192300189624, 'loss_fusion_temperature_valid': 33.31709289550781, 'loss_fusion_target_probs_valid': [0.05267937176606872, 0.3850157884034244, 0.028614584102549336, 0.3317933407696811, 0.025033730209212412, 0.17686316777359357]}
+metrics : {'C-Index_valid': 0.6091861402095085, 'C-Index-IPCW_valid': 0.6309643116624704}
+test epoch_8 : {'loss_total_loss_test': 4.128685821186412, 'loss_fusion_loss_test': 2.544608322056857, 'loss_task_loss_test': 1.5840774991295554, 'loss_fusion_temperature_test': 33.31709289550781, 'loss_fusion_target_probs_test': [0.05325485596602613, 0.4013397693634033, 0.028449553657661785, 0.35812765088948334, 0.01820583916692571, 0.1406223066151142]}
+metrics : {'C-Index_test': 0.7075471698113207, 'C-Index-IPCW_test': 0.6418238089753867}
+Best Score : 0
+Best Metrics : {}
+train epoch_9 : {'loss_total_loss_train': 3.07137462922505, 'loss_fusion_loss_train': 0.7619300782680511, 'loss_task_loss_train': 2.3094445381845747, 'loss_fusion_temperature_train': 33.317042214529856, 'loss_fusion_target_probs_train': [0.16354265795754536, 0.15284770693896071, 0.1964954063296318, 0.18800029384770564, 0.13199822138994932, 0.1671156980363386]}
+metrics : {'C-Index_train': 0.9021702880890691, 'C-Index-IPCW_train': 0.9114042693454459}
+valid epoch_9 : {'loss_total_loss_valid': 4.590759797529741, 'loss_fusion_loss_valid': 2.7445661588148638, 'loss_task_loss_valid': 1.8461936481974341, 'loss_fusion_temperature_valid': 33.31669616699219, 'loss_fusion_target_probs_valid': [0.05267937176606872, 0.3850157884034244, 0.028614584102549336, 0.3317933407696811, 0.025033730209212412, 0.17686316777359357]}
+metrics : {'C-Index_valid': 0.6244963738920226, 'C-Index-IPCW_valid': 0.6353958912219696}
+test epoch_9 : {'loss_total_loss_test': 3.8261656869541514, 'loss_fusion_loss_test': 2.122560230168429, 'loss_task_loss_test': 1.703605505553159, 'loss_fusion_temperature_test': 33.31669616699219, 'loss_fusion_target_probs_test': [0.05325485596602613, 0.4013397693634033, 0.028449553657661785, 0.35812765088948334, 0.01820583916692571, 0.1406223066151142]}
+metrics : {'C-Index_test': 0.7163522012578616, 'C-Index-IPCW_test': 0.6401182200768115}
+Best Score : 0
+Best Metrics : {}
+train epoch_10 : {'loss_total_loss_train': 2.863370861325945, 'loss_fusion_loss_train': 0.7087475231715611, 'loss_task_loss_train': 2.154623346669333, 'loss_fusion_temperature_train': 33.316080638340544, 'loss_fusion_target_probs_train': [0.19121814259727085, 0.2228164438690458, 0.17476324377847569, 0.10739797280569162, 0.1390646118670702, 0.16473955980369023]}
+metrics : {'C-Index_train': 0.9382455555270517, 'C-Index-IPCW_train': 0.9492568467277862}
+valid epoch_10 : {'loss_total_loss_valid': 4.563012513247403, 'loss_fusion_loss_valid': 2.9311850287697534, 'loss_task_loss_valid': 1.6318275467915968, 'loss_fusion_temperature_valid': 33.31591033935547, 'loss_fusion_target_probs_valid': [0.05267937176606872, 0.3850157884034244, 0.028614584102549336, 0.3317933407696811, 0.025033730209212412, 0.17686316777359357]}
+metrics : {'C-Index_valid': 0.6116035455278002, 'C-Index-IPCW_valid': 0.5866556582289415}
+test epoch_10 : {'loss_total_loss_test': 3.845150947570801, 'loss_fusion_loss_test': 2.3822760473598135, 'loss_task_loss_test': 1.4628749652342363, 'loss_fusion_temperature_test': 33.31591033935547, 'loss_fusion_target_probs_test': [0.05325485596602613, 0.4013397693634033, 0.028449553657661785, 0.35812765088948334, 0.01820583916692571, 0.1406223066151142]}
+metrics : {'C-Index_test': 0.7446540880503144, 'C-Index-IPCW_test': 0.6457330554260516}
+Best Score : 0
+Best Metrics : {}
+train epoch_11 : {'loss_total_loss_train': 2.75887702192579, 'loss_fusion_loss_train': 0.755554871899741, 'loss_task_loss_train': 2.0033221585409984, 'loss_fusion_temperature_train': 33.315525327410015, 'loss_fusion_target_probs_train': [0.17470188971076692, 0.2038025860009449, 0.11985490524343081, 0.16791714075952768, 0.16404529734115517, 0.1696781588585249]}
+metrics : {'C-Index_train': 0.9579282214412149, 'C-Index-IPCW_train': 0.965718008177034}
+valid epoch_11 : {'loss_total_loss_valid': 4.6021809577941895, 'loss_fusion_loss_valid': 2.7745376283472236, 'loss_task_loss_valid': 1.82764333486557, 'loss_fusion_temperature_valid': 33.31492614746094, 'loss_fusion_target_probs_valid': [0.05267937176606872, 0.3850157884034244, 0.028614584102549336, 0.3317933407696811, 0.025033730209212412, 0.17686316777359357]}
+metrics : {'C-Index_valid': 0.6357775987107172, 'C-Index-IPCW_valid': 0.578161390140237}
+test epoch_11 : {'loss_total_loss_test': 3.941510178826072, 'loss_fusion_loss_test': 2.273593609983271, 'loss_task_loss_test': 1.6679164984009482, 'loss_fusion_temperature_test': 33.31492614746094, 'loss_fusion_target_probs_test': [0.05325485596602613, 0.4013397693634033, 0.028449553657661785, 0.35812765088948334, 0.01820583916692571, 0.1406223066151142]}
+metrics : {'C-Index_test': 0.7163522012578616, 'C-Index-IPCW_test': 0.6356144877457712}
+Best Score : 0
+Best Metrics : {}
+train epoch_12 : {'loss_total_loss_train': 2.5095088481903076, 'loss_fusion_loss_train': 0.613584258726665, 'loss_task_loss_train': 1.8959245937211173, 'loss_fusion_temperature_train': 33.314866474696565, 'loss_fusion_target_probs_train': [0.14653125372050063, 0.17783593047144158, 0.2056710206504379, 0.1944592311712248, 0.1462551662698388, 0.1292473781587822]}
+metrics : {'C-Index_train': 0.9665606321028193, 'C-Index-IPCW_train': 0.9734594594624695}
+valid epoch_12 : {'loss_total_loss_valid': 4.958562525835904, 'loss_fusion_loss_valid': 3.282567327672785, 'loss_task_loss_valid': 1.6759951548142866, 'loss_fusion_temperature_valid': 33.3145866394043, 'loss_fusion_target_probs_valid': [0.05267937176606872, 0.3850157884034244, 0.028614584102549336, 0.3317933407696811, 0.025033730209212412, 0.17686316777359357]}
+metrics : {'C-Index_valid': 0.6663980660757454, 'C-Index-IPCW_valid': 0.6163094903193367}
+test epoch_12 : {'loss_total_loss_test': 4.2818053202195605, 'loss_fusion_loss_test': 2.6837106076153843, 'loss_task_loss_test': 1.5980947451158003, 'loss_fusion_temperature_test': 33.3145866394043, 'loss_fusion_target_probs_test': [0.05325485596602613, 0.4013397693634033, 0.028449553657661785, 0.35812765088948334, 0.01820583916692571, 0.1406223066151142]}
+metrics : {'C-Index_test': 0.7484276729559748, 'C-Index-IPCW_test': 0.7070697423652068}
+Best Score : 0
+Best Metrics : {}
+train epoch_13 : {'loss_total_loss_train': 2.4488073587417603, 'loss_fusion_loss_train': 0.6008316023009164, 'loss_task_loss_train': 1.8479757351534707, 'loss_fusion_temperature_train': 33.31441634041922, 'loss_fusion_target_probs_train': [0.15525353141129017, 0.19969926415277378, 0.1926718017618571, 0.21523530408740044, 0.16435732526172483, 0.07278275436588696]}
+metrics : {'C-Index_train': 0.9689913034555296, 'C-Index-IPCW_train': 0.9746324355517415}
+valid epoch_13 : {'loss_total_loss_valid': 5.042314009232954, 'loss_fusion_loss_valid': 3.4649910276586358, 'loss_task_loss_valid': 1.5773229951208287, 'loss_fusion_temperature_valid': 33.314300537109375, 'loss_fusion_target_probs_valid': [0.05267937176606872, 0.3850157884034244, 0.028614584102549336, 0.3317933407696811, 0.025033730209212412, 0.17686316777359357]}
+metrics : {'C-Index_valid': 0.6639806607574537, 'C-Index-IPCW_valid': 0.6494622024662328}
+test epoch_13 : {'loss_total_loss_test': 4.340008453889326, 'loss_fusion_loss_test': 2.8775712793523613, 'loss_task_loss_test': 1.4624372178857976, 'loss_fusion_temperature_test': 33.314300537109375, 'loss_fusion_target_probs_test': [0.05325485596602613, 0.4013397693634033, 0.028449553657661785, 0.35812765088948334, 0.01820583916692571, 0.1406223066151142]}
+metrics : {'C-Index_test': 0.769182389937107, 'C-Index-IPCW_test': 0.6971725317762183}
+Best Score : 0.6639806607574537
+Best Metrics : {'C-Index_valid': 0.6639806607574537, 'C-Index-IPCW_valid': 0.6494622024662328}
+train epoch_14 : {'loss_total_loss_train': 2.3528020552226474, 'loss_fusion_loss_train': 0.6011013388633728, 'loss_task_loss_train': 1.7517007121018, 'loss_fusion_temperature_train': 33.31408473423549, 'loss_fusion_target_probs_train': [0.19627944752573967, 0.1258918544543641, 0.11158006092799562, 0.1450598452772413, 0.17090110394305416, 0.2502876583353749]}
+metrics : {'C-Index_train': 0.9671955568097278, 'C-Index-IPCW_train': 0.9719646055968313}
+valid epoch_14 : {'loss_total_loss_valid': 5.1576762199401855, 'loss_fusion_loss_valid': 3.204311804337935, 'loss_task_loss_valid': 1.9533644372766668, 'loss_fusion_temperature_valid': 33.31378173828125, 'loss_fusion_target_probs_valid': [0.05267937176606872, 0.3850157884034244, 0.028614584102549336, 0.3317933407696811, 0.025033730209212412, 0.17686316777359357]}
+metrics : {'C-Index_valid': 0.6446414182111201, 'C-Index-IPCW_valid': 0.5851264803064926}
+test epoch_14 : {'loss_total_loss_test': 4.521955966949463, 'loss_fusion_loss_test': 2.6251323981718584, 'loss_task_loss_test': 1.8968235687776045, 'loss_fusion_temperature_test': 33.31378173828125, 'loss_fusion_target_probs_test': [0.05325485596602613, 0.4013397693634033, 0.028449553657661785, 0.35812765088948334, 0.01820583916692571, 0.1406223066151142]}
+metrics : {'C-Index_test': 0.7220125786163522, 'C-Index-IPCW_test': 0.6427861315633742}
+Best Score : 0.6639806607574537
+Best Metrics : {'C-Index_valid': 0.6639806607574537, 'C-Index-IPCW_valid': 0.6494622024662328}
+train epoch_15 : {'loss_total_loss_train': 2.3246811968939647, 'loss_fusion_loss_train': 0.552908141698156, 'loss_task_loss_train': 1.771773065839495, 'loss_fusion_temperature_train': 33.31353160313198, 'loss_fusion_target_probs_train': [0.17091491339462145, 0.1906504327032183, 0.18100951831521733, 0.14467569001551187, 0.14330523580844914, 0.16944418847560883]}
+metrics : {'C-Index_train': 0.9728906390292706, 'C-Index-IPCW_train': 0.9777926354518806}
+valid epoch_15 : {'loss_total_loss_valid': 5.011195377870039, 'loss_fusion_loss_valid': 3.342130509289828, 'loss_task_loss_valid': 1.6690648631616072, 'loss_fusion_temperature_valid': 33.31355285644531, 'loss_fusion_target_probs_valid': [0.05267937176606872, 0.3850157884034244, 0.028614584102549336, 0.3317933407696811, 0.025033730209212412, 0.17686316777359357]}
+metrics : {'C-Index_valid': 0.67767929089444, 'C-Index-IPCW_valid': 0.6742131858930468}
+test epoch_15 : {'loss_total_loss_test': 4.392330169677734, 'loss_fusion_loss_test': 2.7491362311623315, 'loss_task_loss_test': 1.6431939656084233, 'loss_fusion_temperature_test': 33.31355285644531, 'loss_fusion_target_probs_test': [0.05325485596602613, 0.4013397693634033, 0.028449553657661785, 0.35812765088948334, 0.01820583916692571, 0.1406223066151142]}
+metrics : {'C-Index_test': 0.7603773584905661, 'C-Index-IPCW_test': 0.67413240637591}
+Best Score : 0.67767929089444
+Best Metrics : {'C-Index_valid': 0.67767929089444, 'C-Index-IPCW_valid': 0.6742131858930468}
+train epoch_16 : {'loss_total_loss_train': 2.2216621126447404, 'loss_fusion_loss_train': 0.5309624544211796, 'loss_task_loss_train': 1.6906996497086115, 'loss_fusion_temperature_train': 33.313216073172434, 'loss_fusion_target_probs_train': [0.14681082159014686, 0.15080389373802713, 0.10999811354226299, 0.1884909878884043, 0.22031631340671862, 0.1835798552658941]}
+metrics : {'C-Index_train': 0.9793553269541572, 'C-Index-IPCW_train': 0.9837633043758252}
+valid epoch_16 : {'loss_total_loss_valid': 5.205558581785723, 'loss_fusion_loss_valid': 3.1736220013011587, 'loss_task_loss_valid': 2.0319366319613024, 'loss_fusion_temperature_valid': 33.31298065185547, 'loss_fusion_target_probs_valid': [0.05267937176606872, 0.3850157884034244, 0.028614584102549336, 0.3317933407696811, 0.025033730209212412, 0.17686316777359357]}
+metrics : {'C-Index_valid': 0.6647864625302176, 'C-Index-IPCW_valid': 0.6270746219676963}
+test epoch_16 : {'loss_total_loss_test': 4.713692708448931, 'loss_fusion_loss_test': 2.618634830821644, 'loss_task_loss_test': 2.09505788304589, 'loss_fusion_temperature_test': 33.31298065185547, 'loss_fusion_target_probs_test': [0.05325485596602613, 0.4013397693634033, 0.028449553657661785, 0.35812765088948334, 0.01820583916692571, 0.1406223066151142]}
+metrics : {'C-Index_test': 0.7446540880503144, 'C-Index-IPCW_test': 0.6852288370898382}
+Best Score : 0.67767929089444
+Best Metrics : {'C-Index_valid': 0.67767929089444, 'C-Index-IPCW_valid': 0.6742131858930468}
+train epoch_17 : {'loss_total_loss_train': 2.2383478709629605, 'loss_fusion_loss_train': 0.5151186968599047, 'loss_task_loss_train': 1.7232291613306319, 'loss_fusion_temperature_train': 33.31286266871861, 'loss_fusion_target_probs_train': [0.16659740338634169, 0.1595492894495172, 0.21962631134582417, 0.256221918123109, 0.07164137817120977, 0.1263636806314545]}
+metrics : {'C-Index_train': 0.9677278674225905, 'C-Index-IPCW_train': 0.9667542489943565}
+valid epoch_17 : {'loss_total_loss_valid': 5.214320269497958, 'loss_fusion_loss_valid': 3.0259482752193105, 'loss_task_loss_valid': 2.188372032208876, 'loss_fusion_temperature_valid': 33.31264114379883, 'loss_fusion_target_probs_valid': [0.05267937176606872, 0.3850157884034244, 0.028614584102549336, 0.3317933407696811, 0.025033730209212412, 0.17686316777359357]}
+metrics : {'C-Index_valid': 0.6663980660757454, 'C-Index-IPCW_valid': 0.6505157313530843}
+test epoch_17 : {'loss_total_loss_test': 4.434027476744219, 'loss_fusion_loss_test': 2.570615118200129, 'loss_task_loss_test': 1.8634122989394448, 'loss_fusion_temperature_test': 33.31264114379883, 'loss_fusion_target_probs_test': [0.05325485596602613, 0.4013397693634033, 0.028449553657661785, 0.35812765088948334, 0.01820583916692571, 0.1406223066151142]}
+metrics : {'C-Index_test': 0.769182389937107, 'C-Index-IPCW_test': 0.67146682164178}
+Best Score : 0.67767929089444
+Best Metrics : {'C-Index_valid': 0.67767929089444, 'C-Index-IPCW_valid': 0.6742131858930468}
+train epoch_18 : {'loss_total_loss_train': 2.2031753063201904, 'loss_fusion_loss_train': 0.5172540268727711, 'loss_task_loss_train': 1.6859212943485804, 'loss_fusion_temperature_train': 33.312655857631135, 'loss_fusion_target_probs_train': [0.1554994941689074, 0.1106675102907632, 0.20168298622593284, 0.23450488224625587, 0.18367974140814372, 0.11396536171170217]}
+metrics : {'C-Index_train': 0.9721274467048049, 'C-Index-IPCW_train': 0.9757994324857912}
+valid epoch_18 : {'loss_total_loss_valid': 4.692751320925626, 'loss_fusion_loss_valid': 3.047273267399181, 'loss_task_loss_valid': 1.645478064363653, 'loss_fusion_temperature_valid': 33.31264114379883, 'loss_fusion_target_probs_valid': [0.05267937176606872, 0.3850157884034244, 0.028614584102549336, 0.3317933407696811, 0.025033730209212412, 0.17686316777359357]}
+metrics : {'C-Index_valid': 0.7163577759871071, 'C-Index-IPCW_valid': 0.6750669025125193}
+test epoch_18 : {'loss_total_loss_test': 4.170054869218306, 'loss_fusion_loss_test': 2.6006851087916982, 'loss_task_loss_test': 1.5693697279149836, 'loss_fusion_temperature_test': 33.31264114379883, 'loss_fusion_target_probs_test': [0.05325485596602613, 0.4013397693634033, 0.028449553657661785, 0.35812765088948334, 0.01820583916692571, 0.1406223066151142]}
+metrics : {'C-Index_test': 0.7823899371069183, 'C-Index-IPCW_test': 0.6788045953156516}
+Best Score : 0.7163577759871071
+Best Metrics : {'C-Index_valid': 0.7163577759871071, 'C-Index-IPCW_valid': 0.6750669025125193}
+train epoch_19 : {'loss_total_loss_train': 2.0909099749156406, 'loss_fusion_loss_train': 0.49847989422934397, 'loss_task_loss_train': 1.5924300721713476, 'loss_fusion_temperature_train': 33.31243378775461, 'loss_fusion_target_probs_train': [0.0838824836537242, 0.15191354951821268, 0.2154629791953734, 0.145701863071216, 0.17359867432553852, 0.22944041501198495]}
+metrics : {'C-Index_train': 0.9852299838382802, 'C-Index-IPCW_train': 0.9875009699692777}
+valid epoch_19 : {'loss_total_loss_valid': 5.054661642421376, 'loss_fusion_loss_valid': 3.4158118854869497, 'loss_task_loss_valid': 1.6388497244228015, 'loss_fusion_temperature_valid': 33.31229019165039, 'loss_fusion_target_probs_valid': [0.05267937176606872, 0.3850157884034244, 0.028614584102549336, 0.3317933407696811, 0.025033730209212412, 0.17686316777359357]}
+metrics : {'C-Index_valid': 0.7107171635777598, 'C-Index-IPCW_valid': 0.6479353127454437}
+test epoch_19 : {'loss_total_loss_test': 4.513317216526378, 'loss_fusion_loss_test': 2.909659667448564, 'loss_task_loss_test': 1.6036575599150225, 'loss_fusion_temperature_test': 33.31229019165039, 'loss_fusion_target_probs_test': [0.05325485596602613, 0.4013397693634033, 0.028449553657661785, 0.35812765088948334, 0.01820583916692571, 0.1406223066151142]}
+metrics : {'C-Index_test': 0.779874213836478, 'C-Index-IPCW_test': 0.6825352276372595}
+Best Score : 0.7163577759871071
+Best Metrics : {'C-Index_valid': 0.7163577759871071, 'C-Index-IPCW_valid': 0.6750669025125193}
+train epoch_20 : {'loss_total_loss_train': 1.9983766845294408, 'loss_fusion_loss_train': 0.4784141906670162, 'loss_task_loss_train': 1.5199624981198991, 'loss_fusion_temperature_train': 33.311972209385466, 'loss_fusion_target_probs_train': [0.1468020717480353, 0.1480775587260723, 0.10789182083681226, 0.13702419001076901, 0.27535718493163586, 0.18484714840139663]}
+metrics : {'C-Index_train': 0.985473692311639, 'C-Index-IPCW_train': 0.9873759744743587}
+valid epoch_20 : {'loss_total_loss_valid': 5.340078939091075, 'loss_fusion_loss_valid': 3.4629961360584605, 'loss_task_loss_valid': 1.8770827705209905, 'loss_fusion_temperature_valid': 33.3116455078125, 'loss_fusion_target_probs_valid': [0.05267937176606872, 0.3850157884034244, 0.028614584102549336, 0.3317933407696811, 0.025033730209212412, 0.17686316777359357]}
+metrics : {'C-Index_valid': 0.6752618855761483, 'C-Index-IPCW_valid': 0.628999734071603}
+test epoch_20 : {'loss_total_loss_test': 4.756951137022539, 'loss_fusion_loss_test': 3.0605636726726186, 'loss_task_loss_test': 1.696387458931316, 'loss_fusion_temperature_test': 33.3116455078125, 'loss_fusion_target_probs_test': [0.05325485596602613, 0.4013397693634033, 0.028449553657661785, 0.35812765088948334, 0.01820583916692571, 0.1406223066151142]}
+metrics : {'C-Index_test': 0.7748427672955975, 'C-Index-IPCW_test': 0.6941734192731853}
+Best Score : 0.7163577759871071
+Best Metrics : {'C-Index_valid': 0.7163577759871071, 'C-Index-IPCW_valid': 0.6750669025125193}
+train epoch_21 : {'loss_total_loss_train': 1.944616632802146, 'loss_fusion_loss_train': 0.4483359945671899, 'loss_task_loss_train': 1.4962806361062186, 'loss_fusion_temperature_train': 33.31150109427316, 'loss_fusion_target_probs_train': [0.20368078630417585, 0.1954380076245538, 0.15525775841836417, 0.11527613463944622, 0.11440113040485553, 0.21594616996922664]}
+metrics : {'C-Index_train': 0.9880839383289295, 'C-Index-IPCW_train': 0.9907324013624511}
+valid epoch_21 : {'loss_total_loss_valid': 5.3697661920027295, 'loss_fusion_loss_valid': 3.049477989023382, 'loss_task_loss_valid': 2.3202881921421397, 'loss_fusion_temperature_valid': 33.31132125854492, 'loss_fusion_target_probs_valid': [0.05267937176606872, 0.3850157884034244, 0.028614584102549336, 0.3317933407696811, 0.025033730209212412, 0.17686316777359357]}
+metrics : {'C-Index_valid': 0.6672038678485093, 'C-Index-IPCW_valid': 0.6033698910460205}
+test epoch_21 : {'loss_total_loss_test': 4.771429712122137, 'loss_fusion_loss_test': 2.6494462923570112, 'loss_task_loss_test': 2.1219834739511665, 'loss_fusion_temperature_test': 33.31132125854492, 'loss_fusion_target_probs_test': [0.05325485596602613, 0.4013397693634033, 0.028449553657661785, 0.35812765088948334, 0.01820583916692571, 0.1406223066151142]}
+metrics : {'C-Index_test': 0.7270440251572327, 'C-Index-IPCW_test': 0.647219887558289}
+Best Score : 0.7163577759871071
+Best Metrics : {'C-Index_valid': 0.7163577759871071, 'C-Index-IPCW_valid': 0.6750669025125193}
+train epoch_22 : {'loss_total_loss_train': 1.989897915295192, 'loss_fusion_loss_train': 0.4430799377816064, 'loss_task_loss_train': 1.546817992414747, 'loss_fusion_temperature_train': 33.31119591849191, 'loss_fusion_target_probs_train': [0.25020882839869174, 0.17891965972791826, 0.0902054798124092, 0.13033272246164934, 0.13633481346602952, 0.21399846473442657]}
+metrics : {'C-Index_train': 0.9858328416407993, 'C-Index-IPCW_train': 0.9888108403896939}
+valid epoch_22 : {'loss_total_loss_valid': 4.655736446380615, 'loss_fusion_loss_valid': 2.6816135103052314, 'loss_task_loss_valid': 1.974122865633531, 'loss_fusion_temperature_valid': 33.31096267700195, 'loss_fusion_target_probs_valid': [0.05267937176606872, 0.3850157884034244, 0.028614584102549336, 0.3317933407696811, 0.025033730209212412, 0.17686316777359357]}
+metrics : {'C-Index_valid': 0.693795326349718, 'C-Index-IPCW_valid': 0.6297120767848453}
+test epoch_22 : {'loss_total_loss_test': 4.2783213745463975, 'loss_fusion_loss_test': 2.345899072560397, 'loss_task_loss_test': 1.9324223453348333, 'loss_fusion_temperature_test': 33.31096267700195, 'loss_fusion_target_probs_test': [0.05325485596602613, 0.4013397693634033, 0.028449553657661785, 0.35812765088948334, 0.01820583916692571, 0.1406223066151142]}
+metrics : {'C-Index_test': 0.7396226415094339, 'C-Index-IPCW_test': 0.651736518834102}
+Best Score : 0.7163577759871071
+Best Metrics : {'C-Index_valid': 0.7163577759871071, 'C-Index-IPCW_valid': 0.6750669025125193}
+train epoch_23 : {'loss_total_loss_train': 2.1854763456753323, 'loss_fusion_loss_train': 0.6501771765095847, 'loss_task_loss_train': 1.5352991819381714, 'loss_fusion_temperature_train': 33.3106575012207, 'loss_fusion_target_probs_train': [0.19201821122052415, 0.21548138399209296, 0.1263520416936704, 0.2538332311170442, 0.16146179661154747, 0.05085331115073392]}
+metrics : {'C-Index_train': 0.9861214437803032, 'C-Index-IPCW_train': 0.988931910129085}
+valid epoch_23 : {'loss_total_loss_valid': 4.352632067420266, 'loss_fusion_loss_valid': 2.5188955935564907, 'loss_task_loss_valid': 1.8337364955381914, 'loss_fusion_temperature_valid': 33.30959701538086, 'loss_fusion_target_probs_valid': [0.05267937176606872, 0.3850157884034244, 0.028614584102549336, 0.3317933407696811, 0.025033730209212412, 0.17686316777359357]}
+metrics : {'C-Index_valid': 0.6857373086220789, 'C-Index-IPCW_valid': 0.6336404094032702}
+test epoch_23 : {'loss_total_loss_test': 3.800415125760165, 'loss_fusion_loss_test': 2.1365367499264805, 'loss_task_loss_test': 1.6638783649964766, 'loss_fusion_temperature_test': 33.30959701538086, 'loss_fusion_target_probs_test': [0.05325485596602613, 0.4013397693634033, 0.028449553657661785, 0.35812765088948334, 0.01820583916692571, 0.1406223066151142]}
+metrics : {'C-Index_test': 0.7169811320754716, 'C-Index-IPCW_test': 0.6594424606095514}
+Best Score : 0.7163577759871071
+Best Metrics : {'C-Index_valid': 0.7163577759871071, 'C-Index-IPCW_valid': 0.6750669025125193}
+train epoch_24 : {'loss_total_loss_train': 2.1286354746137346, 'loss_fusion_loss_train': 0.5528038655008588, 'loss_task_loss_train': 1.5758315878255027, 'loss_fusion_temperature_train': 33.308965410505024, 'loss_fusion_target_probs_train': [0.19211407910500253, 0.1888388064024704, 0.13729889431436146, 0.16369581654933946, 0.15847522046949183, 0.1595771690564496]}
+metrics : {'C-Index_train': 0.9815166363099972, 'C-Index-IPCW_train': 0.9838615687546398}
+valid epoch_24 : {'loss_total_loss_valid': 5.31450722434304, 'loss_fusion_loss_valid': 3.4589794982563364, 'loss_task_loss_valid': 1.8555277423425154, 'loss_fusion_temperature_valid': 33.308311462402344, 'loss_fusion_target_probs_valid': [0.05267937176606872, 0.3850157884034244, 0.028614584102549336, 0.3317933407696811, 0.025033730209212412, 0.17686316777359357]}
+metrics : {'C-Index_valid': 0.6309427880741337, 'C-Index-IPCW_valid': 0.5730652088936894}
+test epoch_24 : {'loss_total_loss_test': 4.942427440123125, 'loss_fusion_loss_test': 3.0824132074009287, 'loss_task_loss_test': 1.860014254396612, 'loss_fusion_temperature_test': 33.308311462402344, 'loss_fusion_target_probs_test': [0.05325485596602613, 0.4013397693634033, 0.028449553657661785, 0.35812765088948334, 0.01820583916692571, 0.1406223066151142]}
+metrics : {'C-Index_test': 0.7257861635220125, 'C-Index-IPCW_test': 0.6382866197220906}
+Best Score : 0.7163577759871071
+Best Metrics : {'C-Index_valid': 0.7163577759871071, 'C-Index-IPCW_valid': 0.6750669025125193}
+train epoch_25 : {'loss_total_loss_train': 2.05571357692991, 'loss_fusion_loss_train': 0.4687363739524569, 'loss_task_loss_train': 1.5869771838188171, 'loss_fusion_temperature_train': 33.30806541442871, 'loss_fusion_target_probs_train': [0.16542729349540813, 0.20989351653094804, 0.1767484533733555, 0.2217047233134508, 0.11287763794617993, 0.11334834939667157]}
+metrics : {'C-Index_train': 0.9739937405402632, 'C-Index-IPCW_train': 0.9771129967170009}
+valid epoch_25 : {'loss_total_loss_valid': 4.975956591692838, 'loss_fusion_loss_valid': 3.3117403984069824, 'loss_task_loss_valid': 1.6642162691463123, 'loss_fusion_temperature_valid': 33.30802536010742, 'loss_fusion_target_probs_valid': [0.05267937176606872, 0.3850157884034244, 0.028614584102549336, 0.3317933407696811, 0.025033730209212412, 0.17686316777359357]}
+metrics : {'C-Index_valid': 0.6672038678485093, 'C-Index-IPCW_valid': 0.6221829024088377}
+test epoch_25 : {'loss_total_loss_test': 4.5784054886211045, 'loss_fusion_loss_test': 2.9555923396890815, 'loss_task_loss_test': 1.6228131489320234, 'loss_fusion_temperature_test': 33.30802536010742, 'loss_fusion_target_probs_test': [0.05325485596602613, 0.4013397693634033, 0.028449553657661785, 0.35812765088948334, 0.01820583916692571, 0.1406223066151142]}
+metrics : {'C-Index_test': 0.7603773584905661, 'C-Index-IPCW_test': 0.7033128561440112}
+Best Score : 0.7163577759871071
+Best Metrics : {'C-Index_valid': 0.7163577759871071, 'C-Index-IPCW_valid': 0.6750669025125193}
+train epoch_26 : {'loss_total_loss_train': 1.9206121053014482, 'loss_fusion_loss_train': 0.43157761863299776, 'loss_task_loss_train': 1.4890344824109758, 'loss_fusion_temperature_train': 33.30779184613909, 'loss_fusion_target_probs_train': [0.15940407417448504, 0.13274224142410926, 0.18119407864287496, 0.126541608545397, 0.19120602722146682, 0.20891194431377308]}
+metrics : {'C-Index_train': 0.9888022369872502, 'C-Index-IPCW_train': 0.9906891061156058}
+valid epoch_26 : {'loss_total_loss_valid': 5.001822081479159, 'loss_fusion_loss_valid': 3.1840415434403853, 'loss_task_loss_valid': 1.8177805651317944, 'loss_fusion_temperature_valid': 33.30759048461914, 'loss_fusion_target_probs_valid': [0.05267937176606872, 0.3850157884034244, 0.028614584102549336, 0.3317933407696811, 0.025033730209212412, 0.17686316777359357]}
+metrics : {'C-Index_valid': 0.6647864625302176, 'C-Index-IPCW_valid': 0.6140143900791818}
+test epoch_26 : {'loss_total_loss_test': 4.614029147408226, 'loss_fusion_loss_test': 2.9391782500527124, 'loss_task_loss_test': 1.6748508702624927, 'loss_fusion_temperature_test': 33.30759048461914, 'loss_fusion_target_probs_test': [0.05325485596602613, 0.4013397693634033, 0.028449553657661785, 0.35812765088948334, 0.01820583916692571, 0.1406223066151142]}
+metrics : {'C-Index_test': 0.7534591194968554, 'C-Index-IPCW_test': 0.6754525880331017}
+Best Score : 0.7163577759871071
+Best Metrics : {'C-Index_valid': 0.7163577759871071, 'C-Index-IPCW_valid': 0.6750669025125193}
+train epoch_27 : {'loss_total_loss_train': 1.9840750523975916, 'loss_fusion_loss_train': 0.5760390630790165, 'loss_task_loss_train': 1.4080359935760498, 'loss_fusion_temperature_train': 33.306950432913645, 'loss_fusion_target_probs_train': [0.2721801728808454, 0.19835605319323285, 0.11613637521596891, 0.11344292214406389, 0.17443272158769624, 0.1254517421392458]}
+metrics : {'C-Index_train': 0.9914894435750751, 'C-Index-IPCW_train': 0.9930645061353484}
+valid epoch_27 : {'loss_total_loss_valid': 5.411108515479348, 'loss_fusion_loss_valid': 3.141124877062711, 'loss_task_loss_valid': 2.2699835761026903, 'loss_fusion_temperature_valid': 33.30683898925781, 'loss_fusion_target_probs_valid': [0.05267937176606872, 0.3850157884034244, 0.028614584102549336, 0.3317933407696811, 0.025033730209212412, 0.17686316777359357]}
+metrics : {'C-Index_valid': 0.6663980660757454, 'C-Index-IPCW_valid': 0.6174124040874881}
+test epoch_27 : {'loss_total_loss_test': 4.897354299371893, 'loss_fusion_loss_test': 2.9447003277865322, 'loss_task_loss_test': 1.9526539986783809, 'loss_fusion_temperature_test': 33.30683898925781, 'loss_fusion_target_probs_test': [0.05325485596602613, 0.4013397693634033, 0.028449553657661785, 0.35812765088948334, 0.01820583916692571, 0.1406223066151142]}
+metrics : {'C-Index_test': 0.7522012578616353, 'C-Index-IPCW_test': 0.6893620919987774}
+Best Score : 0.7163577759871071
+Best Metrics : {'C-Index_valid': 0.7163577759871071, 'C-Index-IPCW_valid': 0.6750669025125193}
+train epoch_28 : {'loss_total_loss_train': 1.8274122732026237, 'loss_fusion_loss_train': 0.4369383922645024, 'loss_task_loss_train': 1.3904738937105452, 'loss_fusion_temperature_train': 33.306819915771484, 'loss_fusion_target_probs_train': [0.13389906460153206, 0.16017191591007368, 0.20015921496919223, 0.2027120598192726, 0.18555127213975148, 0.11750645050778985]}
+metrics : {'C-Index_train': 0.9896039095969832, 'C-Index-IPCW_train': 0.9918702149669965}
+valid epoch_28 : {'loss_total_loss_valid': 5.4469803680073134, 'loss_fusion_loss_valid': 3.277193849736994, 'loss_task_loss_valid': 2.169786523688923, 'loss_fusion_temperature_valid': 33.306541442871094, 'loss_fusion_target_probs_valid': [0.05267937176606872, 0.3850157884034244, 0.028614584102549336, 0.3317933407696811, 0.025033730209212412, 0.17686316777359357]}
+metrics : {'C-Index_valid': 0.6446414182111201, 'C-Index-IPCW_valid': 0.614508845577775}
+test epoch_28 : {'loss_total_loss_test': 4.758101506666704, 'loss_fusion_loss_test': 3.0477815216237847, 'loss_task_loss_test': 1.7103200229731472, 'loss_fusion_temperature_test': 33.306541442871094, 'loss_fusion_target_probs_test': [0.05325485596602613, 0.4013397693634033, 0.028449553657661785, 0.35812765088948334, 0.01820583916692571, 0.1406223066151142]}
+metrics : {'C-Index_test': 0.7446540880503144, 'C-Index-IPCW_test': 0.6737915386443654}
+Best Score : 0.7163577759871071
+Best Metrics : {'C-Index_valid': 0.7163577759871071, 'C-Index-IPCW_valid': 0.6750669025125193}
+train epoch_29 : {'loss_total_loss_train': 1.8236967325210571, 'loss_fusion_loss_train': 0.40971156103270395, 'loss_task_loss_train': 1.4139851672308785, 'loss_fusion_temperature_train': 33.30650929042271, 'loss_fusion_target_probs_train': [0.10889326840905207, 0.20534211304038763, 0.20289394645286457, 0.07784722539197121, 0.25169623104323235, 0.15332718532798545]}
+metrics : {'C-Index_train': 0.9895590159308381, 'C-Index-IPCW_train': 0.9913657103548751}
+valid epoch_29 : {'loss_total_loss_valid': 5.0650998028841885, 'loss_fusion_loss_valid': 2.9218191450292412, 'loss_task_loss_valid': 2.1432805928316983, 'loss_fusion_temperature_valid': 33.306373596191406, 'loss_fusion_target_probs_valid': [0.05267937176606872, 0.3850157884034244, 0.028614584102549336, 0.3317933407696811, 0.025033730209212412, 0.17686316777359357]}
+metrics : {'C-Index_valid': 0.6704270749395649, 'C-Index-IPCW_valid': 0.6301736139652689}
+test epoch_29 : {'loss_total_loss_test': 4.537289749492299, 'loss_fusion_loss_test': 2.7566675164482812, 'loss_task_loss_test': 1.7806223034858704, 'loss_fusion_temperature_test': 33.306373596191406, 'loss_fusion_target_probs_test': [0.05325485596602613, 0.4013397693634033, 0.028449553657661785, 0.35812765088948334, 0.01820583916692571, 0.1406223066151142]}
+metrics : {'C-Index_test': 0.7528301886792453, 'C-Index-IPCW_test': 0.7047634327233285}
+Best Score : 0.7163577759871071
+Best Metrics : {'C-Index_valid': 0.7163577759871071, 'C-Index-IPCW_valid': 0.6750669025125193}
+train epoch_30 : {'loss_total_loss_train': 1.8302710907799857, 'loss_fusion_loss_train': 0.39618262009961264, 'loss_task_loss_train': 1.4340884642941611, 'loss_fusion_temperature_train': 33.30629430498396, 'loss_fusion_target_probs_train': [0.13126086403748818, 0.16310389060527086, 0.1126793271063694, 0.2208540798164904, 0.1871585423525955, 0.18494327146826045]}
+metrics : {'C-Index_train': 0.9912136681973269, 'C-Index-IPCW_train': 0.9931684594345572}
+valid epoch_30 : {'loss_total_loss_valid': 4.6679556586525655, 'loss_fusion_loss_valid': 2.983334866437045, 'loss_task_loss_valid': 1.68462073802948, 'loss_fusion_temperature_valid': 33.30606460571289, 'loss_fusion_target_probs_valid': [0.05267937176606872, 0.3850157884034244, 0.028614584102549336, 0.3317933407696811, 0.025033730209212412, 0.17686316777359357]}
+metrics : {'C-Index_valid': 0.6438356164383562, 'C-Index-IPCW_valid': 0.6159796071563796}
+test epoch_30 : {'loss_total_loss_test': 4.301317583430897, 'loss_fusion_loss_test': 2.798905535177751, 'loss_task_loss_test': 1.502412048253146, 'loss_fusion_temperature_test': 33.30606460571289, 'loss_fusion_target_probs_test': [0.05325485596602613, 0.4013397693634033, 0.028449553657661785, 0.35812765088948334, 0.01820583916692571, 0.1406223066151142]}
+metrics : {'C-Index_test': 0.7540880503144655, 'C-Index-IPCW_test': 0.7068885952195216}
+Best Score : 0.7163577759871071
+Best Metrics : {'C-Index_valid': 0.7163577759871071, 'C-Index-IPCW_valid': 0.6750669025125193}
+train epoch_31 : {'loss_total_loss_train': 1.766765526362828, 'loss_fusion_loss_train': 0.3616340011358261, 'loss_task_loss_train': 1.405131527355739, 'loss_fusion_temperature_train': 33.305852617536274, 'loss_fusion_target_probs_train': [0.1366558582521975, 0.16662684681692294, 0.22827554826757737, 0.14236635694812452, 0.1685345878026315, 0.15754077337416156]}
+metrics : {'C-Index_train': 0.9887894102254945, 'C-Index-IPCW_train': 0.9896476853077115}
+valid epoch_31 : {'loss_total_loss_valid': 5.80126259543679, 'loss_fusion_loss_valid': 3.318551388653842, 'loss_task_loss_valid': 2.482711336829446, 'loss_fusion_temperature_valid': 33.305625915527344, 'loss_fusion_target_probs_valid': [0.05267937176606872, 0.3850157884034244, 0.028614584102549336, 0.3317933407696811, 0.025033730209212412, 0.17686316777359357]}
+metrics : {'C-Index_valid': 0.6470588235294118, 'C-Index-IPCW_valid': 0.6082336538352955}
+test epoch_31 : {'loss_total_loss_test': 5.438574292443016, 'loss_fusion_loss_test': 3.10441039909016, 'loss_task_loss_test': 2.3341638445854187, 'loss_fusion_temperature_test': 33.305625915527344, 'loss_fusion_target_probs_test': [0.05325485596602613, 0.4013397693634033, 0.028449553657661785, 0.35812765088948334, 0.01820583916692571, 0.1406223066151142]}
+metrics : {'C-Index_test': 0.7345911949685534, 'C-Index-IPCW_test': 0.6621535539105203}
+Best Score : 0.7163577759871071
+Best Metrics : {'C-Index_valid': 0.7163577759871071, 'C-Index-IPCW_valid': 0.6750669025125193}
+train epoch_32 : {'loss_total_loss_train': 1.8098393678665161, 'loss_fusion_loss_train': 0.3726875228541238, 'loss_task_loss_train': 1.437151849269867, 'loss_fusion_temperature_train': 33.30546924046108, 'loss_fusion_target_probs_train': [0.13966981201831782, 0.23726872155176743, 0.18560992673571622, 0.12345468891518456, 0.18267267922471678, 0.1313241430159126]}
+metrics : {'C-Index_train': 0.9909891998666017, 'C-Index-IPCW_train': 0.9926425184002562}
+valid epoch_32 : {'loss_total_loss_valid': 5.755114988847212, 'loss_fusion_loss_valid': 3.3868034969676626, 'loss_task_loss_valid': 2.3683114756237376, 'loss_fusion_temperature_valid': 33.30535888671875, 'loss_fusion_target_probs_valid': [0.05267937176606872, 0.3850157884034244, 0.028614584102549336, 0.3317933407696811, 0.025033730209212412, 0.17686316777359357]}
+metrics : {'C-Index_valid': 0.6478646253021757, 'C-Index-IPCW_valid': 0.5907909692572069}
+test epoch_32 : {'loss_total_loss_test': 5.236934466795488, 'loss_fusion_loss_test': 3.1159322912042793, 'loss_task_loss_test': 2.1210021701726047, 'loss_fusion_temperature_test': 33.30535888671875, 'loss_fusion_target_probs_test': [0.05325485596602613, 0.4013397693634033, 0.028449553657661785, 0.35812765088948334, 0.01820583916692571, 0.1406223066151142]}
+metrics : {'C-Index_test': 0.730188679245283, 'C-Index-IPCW_test': 0.6597509829207755}
+Best Score : 0.7163577759871071
+Best Metrics : {'C-Index_valid': 0.7163577759871071, 'C-Index-IPCW_valid': 0.6750669025125193}
+train epoch_33 : {'loss_total_loss_train': 1.7040120703833443, 'loss_fusion_loss_train': 0.3570498206785747, 'loss_task_loss_train': 1.3469622433185577, 'loss_fusion_temperature_train': 33.305115018572124, 'loss_fusion_target_probs_train': [0.13361203238101943, 0.14848190705691064, 0.10520211294559496, 0.23761184799617954, 0.17615556504045213, 0.19893651861431344]}
+metrics : {'C-Index_train': 0.991303455529617, 'C-Index-IPCW_train': 0.9931575751051676}
+valid epoch_33 : {'loss_total_loss_valid': 4.948476574637673, 'loss_fusion_loss_valid': 2.9735489758578213, 'loss_task_loss_valid': 1.9749276367100803, 'loss_fusion_temperature_valid': 33.3049430847168, 'loss_fusion_target_probs_valid': [0.05267937176606872, 0.3850157884034244, 0.028614584102549336, 0.3317933407696811, 0.025033730209212412, 0.17686316777359357]}
+metrics : {'C-Index_valid': 0.6623690572119258, 'C-Index-IPCW_valid': 0.6264773636890852}
+test epoch_33 : {'loss_total_loss_test': 4.422324679114602, 'loss_fusion_loss_test': 2.731892152266069, 'loss_task_loss_test': 1.6904324834997004, 'loss_fusion_temperature_test': 33.3049430847168, 'loss_fusion_target_probs_test': [0.05325485596602613, 0.4013397693634033, 0.028449553657661785, 0.35812765088948334, 0.01820583916692571, 0.1406223066151142]}
+metrics : {'C-Index_test': 0.7540880503144655, 'C-Index-IPCW_test': 0.7311724327200531}
+Best Score : 0.7163577759871071
+Best Metrics : {'C-Index_valid': 0.7163577759871071, 'C-Index-IPCW_valid': 0.6750669025125193}
+train epoch_34 : {'loss_total_loss_train': 1.7467185173715865, 'loss_fusion_loss_train': 0.34697877509253366, 'loss_task_loss_train': 1.399739729506629, 'loss_fusion_temperature_train': 33.30483790806362, 'loss_fusion_target_probs_train': [0.2518689368984529, 0.1632441668105977, 0.14522701475237096, 0.17691865896007844, 0.19061839168093034, 0.07212280921105828]}
+metrics : {'C-Index_train': 0.9924642774685103, 'C-Index-IPCW_train': 0.9941150222280359}
+valid epoch_34 : {'loss_total_loss_valid': 5.150229280645197, 'loss_fusion_loss_valid': 2.922678665681319, 'loss_task_loss_valid': 2.2275506258010864, 'loss_fusion_temperature_valid': 33.304752349853516, 'loss_fusion_target_probs_valid': [0.05267937176606872, 0.3850157884034244, 0.028614584102549336, 0.3317933407696811, 0.025033730209212412, 0.17686316777359357]}
+metrics : {'C-Index_valid': 0.6543110394842868, 'C-Index-IPCW_valid': 0.6123330386483256}
+test epoch_34 : {'loss_total_loss_test': 4.45925941250541, 'loss_fusion_loss_test': 2.680580973625183, 'loss_task_loss_test': 1.7786784713918513, 'loss_fusion_temperature_test': 33.304752349853516, 'loss_fusion_target_probs_test': [0.05325485596602613, 0.4013397693634033, 0.028449553657661785, 0.35812765088948334, 0.01820583916692571, 0.1406223066151142]}
+metrics : {'C-Index_test': 0.7509433962264151, 'C-Index-IPCW_test': 0.6755352179069368}
+Best Score : 0.7163577759871071
+Best Metrics : {'C-Index_valid': 0.7163577759871071, 'C-Index-IPCW_valid': 0.6750669025125193}
+train epoch_35 : {'loss_total_loss_train': 1.8444584948675973, 'loss_fusion_loss_train': 0.458426513842174, 'loss_task_loss_train': 1.3860319682529993, 'loss_fusion_temperature_train': 33.30455480303083, 'loss_fusion_target_probs_train': [0.07699492587042707, 0.22568477144730942, 0.15316634026489087, 0.27196368841188295, 0.15941474586725235, 0.11277550871350936]}
+metrics : {'C-Index_train': 0.9914253097662964, 'C-Index-IPCW_train': 0.9933552621740233}
+valid epoch_35 : {'loss_total_loss_valid': 4.972341559150002, 'loss_fusion_loss_valid': 2.6876226230101152, 'loss_task_loss_valid': 2.2847189144654707, 'loss_fusion_temperature_valid': 33.304283142089844, 'loss_fusion_target_probs_valid': [0.05267937176606872, 0.3850157884034244, 0.028614584102549336, 0.3317933407696811, 0.025033730209212412, 0.17686316777359357]}
+metrics : {'C-Index_valid': 0.6543110394842868, 'C-Index-IPCW_valid': 0.6012876514715823}
+test epoch_35 : {'loss_total_loss_test': 4.016320748762651, 'loss_fusion_loss_test': 2.341402595693415, 'loss_task_loss_test': 1.6749181259762158, 'loss_fusion_temperature_test': 33.304283142089844, 'loss_fusion_target_probs_test': [0.05325485596602613, 0.4013397693634033, 0.028449553657661785, 0.35812765088948334, 0.01820583916692571, 0.1406223066151142]}
+metrics : {'C-Index_test': 0.7635220125786164, 'C-Index-IPCW_test': 0.6834151700848246}
+Best Score : 0.7163577759871071
+Best Metrics : {'C-Index_valid': 0.7163577759871071, 'C-Index-IPCW_valid': 0.6750669025125193}
+train epoch_36 : {'loss_total_loss_train': 1.802845197064536, 'loss_fusion_loss_train': 0.3745038296495165, 'loss_task_loss_train': 1.428341371672494, 'loss_fusion_temperature_train': 33.304023197719026, 'loss_fusion_target_probs_train': [0.10881391413775938, 0.12667581192882998, 0.21832283972097294, 0.19942656871197478, 0.13458686521542923, 0.21217397001705]}
+metrics : {'C-Index_train': 0.993182576126831, 'C-Index-IPCW_train': 0.9945461186726888}
+valid epoch_36 : {'loss_total_loss_valid': 5.288803815841675, 'loss_fusion_loss_valid': 2.7494762160561304, 'loss_task_loss_valid': 2.539327551018108, 'loss_fusion_temperature_valid': 33.30388641357422, 'loss_fusion_target_probs_valid': [0.05267937176606872, 0.3850157884034244, 0.028614584102549336, 0.3317933407696811, 0.025033730209212412, 0.17686316777359357]}
+metrics : {'C-Index_valid': 0.6567284448025785, 'C-Index-IPCW_valid': 0.6129634542703034}
+test epoch_36 : {'loss_total_loss_test': 4.169699408791282, 'loss_fusion_loss_test': 2.451634407043457, 'loss_task_loss_test': 1.7180649746548047, 'loss_fusion_temperature_test': 33.30388641357422, 'loss_fusion_target_probs_test': [0.05325485596602613, 0.4013397693634033, 0.028449553657661785, 0.35812765088948334, 0.01820583916692571, 0.1406223066151142]}
+metrics : {'C-Index_test': 0.7729559748427673, 'C-Index-IPCW_test': 0.6888320246455872}
+Best Score : 0.7163577759871071
+Best Metrics : {'C-Index_valid': 0.7163577759871071, 'C-Index-IPCW_valid': 0.6750669025125193}
+train epoch_37 : {'loss_total_loss_train': 1.7295231861727578, 'loss_fusion_loss_train': 0.3441439377410071, 'loss_task_loss_train': 1.385379250560488, 'loss_fusion_temperature_train': 33.30374036516462, 'loss_fusion_target_probs_train': [0.150261186661997, 0.18108349133815085, 0.1947227930650115, 0.20478730868282063, 0.1580814929412944, 0.11106370056846313]}
+metrics : {'C-Index_train': 0.9931761627459531, 'C-Index-IPCW_train': 0.9946817271706792}
+valid epoch_37 : {'loss_total_loss_valid': 5.134192726828835, 'loss_fusion_loss_valid': 2.8430049419403076, 'loss_task_loss_valid': 2.2911877686327156, 'loss_fusion_temperature_valid': 33.30356216430664, 'loss_fusion_target_probs_valid': [0.05267937176606872, 0.3850157884034244, 0.028614584102549336, 0.3317933407696811, 0.025033730209212412, 0.17686316777359357]}
+metrics : {'C-Index_valid': 0.6551168412570507, 'C-Index-IPCW_valid': 0.6068733431325892}
+test epoch_37 : {'loss_total_loss_test': 4.17513749816201, 'loss_fusion_loss_test': 2.619579802859913, 'loss_task_loss_test': 1.555557668209076, 'loss_fusion_temperature_test': 33.30356216430664, 'loss_fusion_target_probs_test': [0.05325485596602613, 0.4013397693634033, 0.028449553657661785, 0.35812765088948334, 0.01820583916692571, 0.1406223066151142]}
+metrics : {'C-Index_test': 0.7729559748427673, 'C-Index-IPCW_test': 0.6930178917176719}
+Best Score : 0.7163577759871071
+Best Metrics : {'C-Index_valid': 0.7163577759871071, 'C-Index-IPCW_valid': 0.6750669025125193}
+train epoch_38 : {'loss_total_loss_train': 1.683166686977659, 'loss_fusion_loss_train': 0.33176180507455555, 'loss_task_loss_train': 1.3514048968042647, 'loss_fusion_temperature_train': 33.30349050249372, 'loss_fusion_target_probs_train': [0.20140261309487478, 0.13138157448598317, 0.16956051033256309, 0.10508961436737861, 0.224242548192186, 0.16832311278475182]}
+metrics : {'C-Index_train': 0.9934006310766784, 'C-Index-IPCW_train': 0.9947869777802598}
+valid epoch_38 : {'loss_total_loss_valid': 5.083099213513461, 'loss_fusion_loss_valid': 2.945329492742365, 'loss_task_loss_valid': 2.1377696882594717, 'loss_fusion_temperature_valid': 33.303401947021484, 'loss_fusion_target_probs_valid': [0.05267937176606872, 0.3850157884034244, 0.028614584102549336, 0.3317933407696811, 0.025033730209212412, 0.17686316777359357]}
+metrics : {'C-Index_valid': 0.6430298146655923, 'C-Index-IPCW_valid': 0.5947421323692341}
+test epoch_38 : {'loss_total_loss_test': 4.301451184532859, 'loss_fusion_loss_test': 2.7513076717203315, 'loss_task_loss_test': 1.5501435290683399, 'loss_fusion_temperature_test': 33.303401947021484, 'loss_fusion_target_probs_test': [0.05325485596602613, 0.4013397693634033, 0.028449553657661785, 0.35812765088948334, 0.01820583916692571, 0.1406223066151142]}
+metrics : {'C-Index_test': 0.7647798742138365, 'C-Index-IPCW_test': 0.7174878285770118}
+Best Score : 0.7163577759871071
+Best Metrics : {'C-Index_valid': 0.7163577759871071, 'C-Index-IPCW_valid': 0.6750669025125193}
+train epoch_39 : {'loss_total_loss_train': 1.7066121569701604, 'loss_fusion_loss_train': 0.34900972885744913, 'loss_task_loss_train': 1.3576024046966009, 'loss_fusion_temperature_train': 33.303206307547434, 'loss_fusion_target_probs_train': [0.22034523582884244, 0.2074555435350963, 0.1741289131875549, 0.13547035346605948, 0.15724571188911796, 0.10535421841112631]}
+metrics : {'C-Index_train': 0.992759292988892, 'C-Index-IPCW_train': 0.9941992212824963}
+valid epoch_39 : {'loss_total_loss_valid': 5.462521661411632, 'loss_fusion_loss_valid': 2.9794036691839043, 'loss_task_loss_valid': 2.4831179570068014, 'loss_fusion_temperature_valid': 33.303070068359375, 'loss_fusion_target_probs_valid': [0.05267937176606872, 0.3850157884034244, 0.028614584102549336, 0.3317933407696811, 0.025033730209212412, 0.17686316777359357]}
+metrics : {'C-Index_valid': 0.637389202256245, 'C-Index-IPCW_valid': 0.5949636007300645}
+test epoch_39 : {'loss_total_loss_test': 4.521364081989635, 'loss_fusion_loss_test': 2.7846034223383125, 'loss_task_loss_test': 1.7367606596513228, 'loss_fusion_temperature_test': 33.303070068359375, 'loss_fusion_target_probs_test': [0.05325485596602613, 0.4013397693634033, 0.028449553657661785, 0.35812765088948334, 0.01820583916692571, 0.1406223066151142]}
+metrics : {'C-Index_test': 0.7641509433962265, 'C-Index-IPCW_test': 0.6816787567536011}
+Best Score : 0.7163577759871071
+Best Metrics : {'C-Index_valid': 0.7163577759871071, 'C-Index-IPCW_valid': 0.6750669025125193}
+train epoch_40 : {'loss_total_loss_train': 1.6538017562457494, 'loss_fusion_loss_train': 0.3075968154839107, 'loss_task_loss_train': 1.3462049194744654, 'loss_fusion_temperature_train': 33.303059986659456, 'loss_fusion_target_probs_train': [0.1364276637988431, 0.16081908391788602, 0.17868469801864453, 0.15512024079050338, 0.17374538317588822, 0.19520290728126252]}
+metrics : {'C-Index_train': 0.9936828198353044, 'C-Index-IPCW_train': 0.9947757834652211}
+valid epoch_40 : {'loss_total_loss_valid': 5.27466969056563, 'loss_fusion_loss_valid': 2.981444640593095, 'loss_task_loss_valid': 2.2932250635190443, 'loss_fusion_temperature_valid': 33.3029899597168, 'loss_fusion_target_probs_valid': [0.05267937176606872, 0.3850157884034244, 0.028614584102549336, 0.3317933407696811, 0.025033730209212412, 0.17686316777359357]}
+metrics : {'C-Index_valid': 0.6494762288477035, 'C-Index-IPCW_valid': 0.6026847391371913}
+test epoch_40 : {'loss_total_loss_test': 4.457059816880659, 'loss_fusion_loss_test': 2.821025924249129, 'loss_task_loss_test': 1.6360338872129268, 'loss_fusion_temperature_test': 33.3029899597168, 'loss_fusion_target_probs_test': [0.05325485596602613, 0.4013397693634033, 0.028449553657661785, 0.35812765088948334, 0.01820583916692571, 0.1406223066151142]}
+metrics : {'C-Index_test': 0.7654088050314466, 'C-Index-IPCW_test': 0.681670283212516}
+Best Score : 0.7163577759871071
+Best Metrics : {'C-Index_valid': 0.7163577759871071, 'C-Index-IPCW_valid': 0.6750669025125193}
+train epoch_41 : {'loss_total_loss_train': 1.7215588773999895, 'loss_fusion_loss_train': 0.31692553950207575, 'loss_task_loss_train': 1.4046333219323839, 'loss_fusion_temperature_train': 33.30283573695591, 'loss_fusion_target_probs_train': [0.2011630059485989, 0.16175798885524273, 0.17832805176398583, 0.16202108561992645, 0.06877864910555738, 0.22795119575623954]}
+metrics : {'C-Index_train': 0.9931697493650753, 'C-Index-IPCW_train': 0.9944481903049575}
+valid epoch_41 : {'loss_total_loss_valid': 5.42023777961731, 'loss_fusion_loss_valid': 3.162253336472945, 'loss_task_loss_valid': 2.25798436999321, 'loss_fusion_temperature_valid': 33.302711486816406, 'loss_fusion_target_probs_valid': [0.05267937176606872, 0.3850157884034244, 0.028614584102549336, 0.3317933407696811, 0.025033730209212412, 0.17686316777359357]}
+metrics : {'C-Index_valid': 0.6583400483481063, 'C-Index-IPCW_valid': 0.6070698572348401}
+test epoch_41 : {'loss_total_loss_test': 4.693168726834384, 'loss_fusion_loss_test': 2.999621878970753, 'loss_task_loss_test': 1.6935468370264226, 'loss_fusion_temperature_test': 33.302711486816406, 'loss_fusion_target_probs_test': [0.05325485596602613, 0.4013397693634033, 0.028449553657661785, 0.35812765088948334, 0.01820583916692571, 0.1406223066151142]}
+metrics : {'C-Index_test': 0.7610062893081762, 'C-Index-IPCW_test': 0.6781678190024644}
+Best Score : 0.7163577759871071
+Best Metrics : {'C-Index_valid': 0.7163577759871071, 'C-Index-IPCW_valid': 0.6750669025125193}
+train epoch_42 : {'loss_total_loss_train': 1.6514203974178858, 'loss_fusion_loss_train': 0.3431909041745322, 'loss_task_loss_train': 1.3082294975008284, 'loss_fusion_temperature_train': 33.302611759730745, 'loss_fusion_target_probs_train': [0.2068299004541976, 0.16303111805713602, 0.1534907217802746, 0.19992076139897108, 0.13397828196840628, 0.14274918693783029]}
+metrics : {'C-Index_train': 0.9939585952130525, 'C-Index-IPCW_train': 0.9953496378796093}
+valid epoch_42 : {'loss_total_loss_valid': 5.234677163037387, 'loss_fusion_loss_valid': 3.044682741165161, 'loss_task_loss_valid': 2.1899944598024543, 'loss_fusion_temperature_valid': 33.30241775512695, 'loss_fusion_target_probs_valid': [0.05267937176606872, 0.3850157884034244, 0.028614584102549336, 0.3317933407696811, 0.025033730209212412, 0.17686316777359357]}
+metrics : {'C-Index_valid': 0.6583400483481063, 'C-Index-IPCW_valid': 0.6058066182523116}
+test epoch_42 : {'loss_total_loss_test': 4.525872382250699, 'loss_fusion_loss_test': 2.891918247396296, 'loss_task_loss_test': 1.6339541727846318, 'loss_fusion_temperature_test': 33.30241775512695, 'loss_fusion_target_probs_test': [0.05325485596602613, 0.4013397693634033, 0.028449553657661785, 0.35812765088948334, 0.01820583916692571, 0.1406223066151142]}
+metrics : {'C-Index_test': 0.7578616352201258, 'C-Index-IPCW_test': 0.6726056307138092}
+Best Score : 0.7163577759871071
+Best Metrics : {'C-Index_valid': 0.7163577759871071, 'C-Index-IPCW_valid': 0.6750669025125193}
+train epoch_43 : {'loss_total_loss_train': 1.6153387427330017, 'loss_fusion_loss_train': 0.31590025446244646, 'loss_task_loss_train': 1.2994384808199746, 'loss_fusion_temperature_train': 33.30229731968471, 'loss_fusion_target_probs_train': [0.20044613656188762, 0.13093283399939537, 0.1935193750209042, 0.1794882974853473, 0.15791009200204695, 0.13770323752292565]}
+metrics : {'C-Index_train': 0.9944973192067931, 'C-Index-IPCW_train': 0.995748587783951}
+valid epoch_43 : {'loss_total_loss_valid': 5.4161388440565625, 'loss_fusion_loss_valid': 2.919453902678056, 'loss_task_loss_valid': 2.496684868227352, 'loss_fusion_temperature_valid': 33.30220413208008, 'loss_fusion_target_probs_valid': [0.05267937176606872, 0.3850157884034244, 0.028614584102549336, 0.3317933407696811, 0.025033730209212412, 0.17686316777359357]}
+metrics : {'C-Index_valid': 0.6567284448025785, 'C-Index-IPCW_valid': 0.6141221439071215}
+test epoch_43 : {'loss_total_loss_test': 4.513980919664556, 'loss_fusion_loss_test': 2.747608271512118, 'loss_task_loss_test': 1.7663726915012707, 'loss_fusion_temperature_test': 33.30220413208008, 'loss_fusion_target_probs_test': [0.05325485596602613, 0.4013397693634033, 0.028449553657661785, 0.35812765088948334, 0.01820583916692571, 0.1406223066151142]}
+metrics : {'C-Index_test': 0.7603773584905661, 'C-Index-IPCW_test': 0.6770280607452632}
+Best Score : 0.7163577759871071
+Best Metrics : {'C-Index_valid': 0.7163577759871071, 'C-Index-IPCW_valid': 0.6750669025125193}
+train epoch_44 : {'loss_total_loss_train': 1.6379897594451904, 'loss_fusion_loss_train': 0.3305915913411549, 'loss_task_loss_train': 1.3073981532028742, 'loss_fusion_temperature_train': 33.30211475917271, 'loss_fusion_target_probs_train': [0.13130060995795897, 0.14166260856602872, 0.23697775163288629, 0.1011303282076759, 0.1833039389790169, 0.20562474057078362]}
+metrics : {'C-Index_train': 0.9941509966393884, 'C-Index-IPCW_train': 0.9953799939543295}
+valid epoch_44 : {'loss_total_loss_valid': 5.029650449752808, 'loss_fusion_loss_valid': 2.815442778847434, 'loss_task_loss_valid': 2.2142075923356144, 'loss_fusion_temperature_valid': 33.301979064941406, 'loss_fusion_target_probs_valid': [0.05267937176606872, 0.3850157884034244, 0.028614584102549336, 0.3317933407696811, 0.025033730209212412, 0.17686316777359357]}
+metrics : {'C-Index_valid': 0.6591458501208702, 'C-Index-IPCW_valid': 0.6213363933887025}
+test epoch_44 : {'loss_total_loss_test': 4.271513960578225, 'loss_fusion_loss_test': 2.630412145094438, 'loss_task_loss_test': 1.6411018209023909, 'loss_fusion_temperature_test': 33.301979064941406, 'loss_fusion_target_probs_test': [0.05325485596602613, 0.4013397693634033, 0.028449553657661785, 0.35812765088948334, 0.01820583916692571, 0.1406223066151142]}
+metrics : {'C-Index_test': 0.7553459119496856, 'C-Index-IPCW_test': 0.6737821517339267}
+Best Score : 0.7163577759871071
+Best Metrics : {'C-Index_valid': 0.7163577759871071, 'C-Index-IPCW_valid': 0.6750669025125193}
+train epoch_45 : {'loss_total_loss_train': 1.628220192023686, 'loss_fusion_loss_train': 0.304798067680427, 'loss_task_loss_train': 1.323422142437526, 'loss_fusion_temperature_train': 33.3018913269043, 'loss_fusion_target_probs_train': [0.15438043060047285, 0.204652841668576, 0.11339561202164207, 0.20021769105057632, 0.1150857163593173, 0.21226770324366434]}
+metrics : {'C-Index_train': 0.9943498114466022, 'C-Index-IPCW_train': 0.9955147521999292}
+valid epoch_45 : {'loss_total_loss_valid': 5.32434530691667, 'loss_fusion_loss_valid': 3.0093212127685547, 'loss_task_loss_valid': 2.3150241293690423, 'loss_fusion_temperature_valid': 33.30187225341797, 'loss_fusion_target_probs_valid': [0.05267937176606872, 0.3850157884034244, 0.028614584102549336, 0.3317933407696811, 0.025033730209212412, 0.17686316777359357]}
+metrics : {'C-Index_valid': 0.6510878323932313, 'C-Index-IPCW_valid': 0.6107285884053822}
+test epoch_45 : {'loss_total_loss_test': 4.494187745180997, 'loss_fusion_loss_test': 2.856701980937611, 'loss_task_loss_test': 1.6374858130108227, 'loss_fusion_temperature_test': 33.30187225341797, 'loss_fusion_target_probs_test': [0.05325485596602613, 0.4013397693634033, 0.028449553657661785, 0.35812765088948334, 0.01820583916692571, 0.1406223066151142]}
+metrics : {'C-Index_test': 0.7572327044025158, 'C-Index-IPCW_test': 0.7213160229170458}
+Best Score : 0.7163577759871071
+Best Metrics : {'C-Index_valid': 0.7163577759871071, 'C-Index-IPCW_valid': 0.6750669025125193}
+train epoch_46 : {'loss_total_loss_train': 1.802908603634153, 'loss_fusion_loss_train': 0.49344317615032196, 'loss_task_loss_train': 1.3094654296125685, 'loss_fusion_temperature_train': 33.30159977504185, 'loss_fusion_target_probs_train': [0.12220978936446565, 0.2807372714658933, 0.12802860559895635, 0.15367360612643616, 0.1517833090786423, 0.16356739215552807]}
+metrics : {'C-Index_train': 0.9942215438290449, 'C-Index-IPCW_train': 0.9955224284817541}
+valid epoch_46 : {'loss_total_loss_valid': 5.698748631910845, 'loss_fusion_loss_valid': 3.239271944219416, 'loss_task_loss_valid': 2.459476712075147, 'loss_fusion_temperature_valid': 33.30118942260742, 'loss_fusion_target_probs_valid': [0.05267937176606872, 0.3850157884034244, 0.028614584102549336, 0.3317933407696811, 0.025033730209212412, 0.17686316777359357]}
+metrics : {'C-Index_valid': 0.6639806607574537, 'C-Index-IPCW_valid': 0.622289686809684}
+test epoch_46 : {'loss_total_loss_test': 4.806657140905207, 'loss_fusion_loss_test': 3.064610632983121, 'loss_task_loss_test': 1.74204651334069, 'loss_fusion_temperature_test': 33.30118942260742, 'loss_fusion_target_probs_test': [0.05325485596602613, 0.4013397693634033, 0.028449553657661785, 0.35812765088948334, 0.01820583916692571, 0.1406223066151142]}
+metrics : {'C-Index_test': 0.7452830188679245, 'C-Index-IPCW_test': 0.6891142321384086}
+Best Score : 0.7163577759871071
+Best Metrics : {'C-Index_valid': 0.7163577759871071, 'C-Index-IPCW_valid': 0.6750669025125193}
+train epoch_47 : {'loss_total_loss_train': 1.654569034065519, 'loss_fusion_loss_train': 0.32339806641851154, 'loss_task_loss_train': 1.331170963389533, 'loss_fusion_temperature_train': 33.30110958644322, 'loss_fusion_target_probs_train': [0.2664863471207874, 0.1336510225332209, 0.20670051739684173, 0.06556176314396518, 0.12156742877726044, 0.20603290812245437]}
+metrics : {'C-Index_train': 0.9936315127882814, 'C-Index-IPCW_train': 0.9948449699423977}
+valid epoch_47 : {'loss_total_loss_valid': 5.000486460599032, 'loss_fusion_loss_valid': 2.818464994430542, 'loss_task_loss_valid': 2.1820215311917392, 'loss_fusion_temperature_valid': 33.301124572753906, 'loss_fusion_target_probs_valid': [0.05267937176606872, 0.3850157884034244, 0.028614584102549336, 0.3317933407696811, 0.025033730209212412, 0.17686316777359357]}
+metrics : {'C-Index_valid': 0.6655922643029815, 'C-Index-IPCW_valid': 0.6136989986331277}
+test epoch_47 : {'loss_total_loss_test': 4.312999096783725, 'loss_fusion_loss_test': 2.6794008016586304, 'loss_task_loss_test': 1.6335982951250942, 'loss_fusion_temperature_test': 33.301124572753906, 'loss_fusion_target_probs_test': [0.05325485596602613, 0.4013397693634033, 0.028449553657661785, 0.35812765088948334, 0.01820583916692571, 0.1406223066151142]}
+metrics : {'C-Index_test': 0.7415094339622641, 'C-Index-IPCW_test': 0.6932366456628463}
+Best Score : 0.7163577759871071
+Best Metrics : {'C-Index_valid': 0.7163577759871071, 'C-Index-IPCW_valid': 0.6750669025125193}
+train epoch_48 : {'loss_total_loss_train': 1.6322917895657676, 'loss_fusion_loss_train': 0.29574106314352583, 'loss_task_loss_train': 1.336550725357873, 'loss_fusion_temperature_train': 33.30114909580776, 'loss_fusion_target_probs_train': [0.1105370304015066, 0.26109827908554245, 0.212481505636658, 0.20599510188081435, 0.09248244722506829, 0.11740562040358782]}
+metrics : {'C-Index_train': 0.9934326979810677, 'C-Index-IPCW_train': 0.9946452857957425}
+valid epoch_48 : {'loss_total_loss_valid': 5.535549077120694, 'loss_fusion_loss_valid': 3.096742283214222, 'loss_task_loss_valid': 2.43880679119717, 'loss_fusion_temperature_valid': 33.301116943359375, 'loss_fusion_target_probs_valid': [0.05267937176606872, 0.3850157884034244, 0.028614584102549336, 0.3317933407696811, 0.025033730209212412, 0.17686316777359357]}
+metrics : {'C-Index_valid': 0.6704270749395649, 'C-Index-IPCW_valid': 0.6165531616977314}
+test epoch_48 : {'loss_total_loss_test': 4.717239054766568, 'loss_fusion_loss_test': 2.967886534604159, 'loss_task_loss_test': 1.7493524876507847, 'loss_fusion_temperature_test': 33.301116943359375, 'loss_fusion_target_probs_test': [0.05325485596602613, 0.4013397693634033, 0.028449553657661785, 0.35812765088948334, 0.01820583916692571, 0.1406223066151142]}
+metrics : {'C-Index_test': 0.7427672955974842, 'C-Index-IPCW_test': 0.716601771253256}
+Best Score : 0.7163577759871071
+Best Metrics : {'C-Index_valid': 0.7163577759871071, 'C-Index-IPCW_valid': 0.6750669025125193}
+train epoch_49 : {'loss_total_loss_train': 1.5803988363061632, 'loss_fusion_loss_train': 0.2956159125481333, 'loss_task_loss_train': 1.2847829290798731, 'loss_fusion_temperature_train': 33.30105890546526, 'loss_fusion_target_probs_train': [0.21911818800227983, 0.11008453508839011, 0.19480189168825746, 0.11673095310106874, 0.15769596584141254, 0.20156844372728042]}
+metrics : {'C-Index_train': 0.994824401631564, 'C-Index-IPCW_train': 0.9960111448095222}
+valid epoch_49 : {'loss_total_loss_valid': 5.252473289316351, 'loss_fusion_loss_valid': 2.83712083643133, 'loss_task_loss_valid': 2.4153524474664168, 'loss_fusion_temperature_valid': 33.30099868774414, 'loss_fusion_target_probs_valid': [0.05267937176606872, 0.3850157884034244, 0.028614584102549336, 0.3317933407696811, 0.025033730209212412, 0.17686316777359357]}
+metrics : {'C-Index_valid': 0.6672038678485093, 'C-Index-IPCW_valid': 0.6172443339025954}
+test epoch_49 : {'loss_total_loss_test': 4.447680256583474, 'loss_fusion_loss_test': 2.688705476847562, 'loss_task_loss_test': 1.758974855596369, 'loss_fusion_temperature_test': 33.30099868774414, 'loss_fusion_target_probs_test': [0.05325485596602613, 0.4013397693634033, 0.028449553657661785, 0.35812765088948334, 0.01820583916692571, 0.1406223066151142]}
+metrics : {'C-Index_test': 0.7352201257861635, 'C-Index-IPCW_test': 0.6817233827989267}
+Best Score : 0.7163577759871071
+Best Metrics : {'C-Index_valid': 0.7163577759871071, 'C-Index-IPCW_valid': 0.6750669025125193}
+train epoch_50 : {'loss_total_loss_train': 1.6083106228283472, 'loss_fusion_loss_train': 0.3058796695300511, 'loss_task_loss_train': 1.3024309618132455, 'loss_fusion_temperature_train': 33.300998142787385, 'loss_fusion_target_probs_train': [0.13219819716843112, 0.23912490638239042, 0.12669775555176394, 0.1405906643319343, 0.18317714433318802, 0.17821132371734297]}
+metrics : {'C-Index_train': 0.9950488699622894, 'C-Index-IPCW_train': 0.9958660646035974}
+valid epoch_50 : {'loss_total_loss_valid': 5.421100551431829, 'loss_fusion_loss_valid': 3.045208389108831, 'loss_task_loss_valid': 2.3758921894160183, 'loss_fusion_temperature_valid': 33.30098342895508, 'loss_fusion_target_probs_valid': [0.05267937176606872, 0.3850157884034244, 0.028614584102549336, 0.3317933407696811, 0.025033730209212412, 0.17686316777359357]}
+metrics : {'C-Index_valid': 0.661563255439162, 'C-Index-IPCW_valid': 0.6063164572242599}
+test epoch_50 : {'loss_total_loss_test': 4.673495292663574, 'loss_fusion_loss_test': 2.9125428199768066, 'loss_task_loss_test': 1.7609525539658286, 'loss_fusion_temperature_test': 33.30098342895508, 'loss_fusion_target_probs_test': [0.05325485596602613, 0.4013397693634033, 0.028449553657661785, 0.35812765088948334, 0.01820583916692571, 0.1406223066151142]}
+metrics : {'C-Index_test': 0.740880503144654, 'C-Index-IPCW_test': 0.6879227911929972}
+Best Score : 0.7163577759871071
+Best Metrics : {'C-Index_valid': 0.7163577759871071, 'C-Index-IPCW_valid': 0.6750669025125193}
+train epoch_51 : {'loss_total_loss_train': 1.5887676221983773, 'loss_fusion_loss_train': 0.29078407904931475, 'loss_task_loss_train': 1.2979835442134313, 'loss_fusion_temperature_train': 33.300937107631135, 'loss_fusion_target_probs_train': [0.15775878135381, 0.20376643571736558, 0.21079451045287506, 0.11684692830645613, 0.1274898870448981, 0.18334344029426575]}
+metrics : {'C-Index_train': 0.9952027911033581, 'C-Index-IPCW_train': 0.9962468883589808}
+valid epoch_51 : {'loss_total_loss_valid': 5.483499808744951, 'loss_fusion_loss_valid': 2.9643125317313452, 'loss_task_loss_valid': 2.519187279722907, 'loss_fusion_temperature_valid': 33.30087661743164, 'loss_fusion_target_probs_valid': [0.05267937176606872, 0.3850157884034244, 0.028614584102549336, 0.3317933407696811, 0.025033730209212412, 0.17686316777359357]}
+metrics : {'C-Index_valid': 0.6599516518936341, 'C-Index-IPCW_valid': 0.6132974844565534}
+test epoch_51 : {'loss_total_loss_test': 4.639973597093062, 'loss_fusion_loss_test': 2.820832285014066, 'loss_task_loss_test': 1.8191412904045798, 'loss_fusion_temperature_test': 33.30087661743164, 'loss_fusion_target_probs_test': [0.05325485596602613, 0.4013397693634033, 0.028449553657661785, 0.35812765088948334, 0.01820583916692571, 0.1406223066151142]}
+metrics : {'C-Index_test': 0.7364779874213836, 'C-Index-IPCW_test': 0.658745032684936}
+Best Score : 0.7163577759871071
+Best Metrics : {'C-Index_valid': 0.7163577759871071, 'C-Index-IPCW_valid': 0.6750669025125193}
+Early stopping!!! on epoch 52

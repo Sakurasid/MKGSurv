@@ -1,0 +1,33 @@
+# Python cache                                                                                      
+__pycache__/                                                                                        
+*.py[cod]                                                                                           
+*$py.class                                                                                          
+        
+# Secrets                                                                                           
+.env                                                                                                
+.env.*                                                                                              
+!.env.example                                                                                       
+*.key                                                                                               
+*.pem                                                                                               
+credentials.json                                                                                    
+secrets.json                                                                                        
+        
+# IDE                                                                                               
+.vscode/                                                                                            
+.idea/                                                                                              
+        
+# OS files                                                                                          
+.DS_Store                                                                                           
+Thumbs.db                                                                                           
+        
+# In-house/private datasets and code                                                                
+/Code/datasets/*inhouse*.py                                                                         
+/Code/modules/task_modules/*inhouse*.py                                                             
+        
+/Data/Multi-OSCCPI-Dataset/                                                                         
+/Data-Correlation/Multi-OSCCPI-Dataset/                                                             
+/Data-Survival/Multi-OSCCPI-Dataset/                                                                
+        
+/TrainScripts/oscc_inhouse/                                                                         
+/Results/oscc_inhouse/                                                                              
+/Checkpoints/oscc_inhouse/

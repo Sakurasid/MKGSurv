@@ -1,0 +1,498 @@
+import os
+import sys
+from typing import List, Dict
+from itertools import permutations
+
+sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))) + "/..")
+
+import torch.nn as nn
+import torch.nn.functional as F
+import torch
+from torch.utils.data import Dataset
+
+
+# --- Task Modules ---
+from modules.task_modules.oscc_inhouse_survival_pred import OSCCSurvivalPred
+from modules.task_modules.oscc_inhouse_survival_pred_gelu import OSCCSurvivalPred_GELU
+from modules.task_modules.tcga_luad_survival_pred import TCGA_LUAD_SurvivalPred
+from modules.task_modules.tcga_lusc_survival_pred import TCGA_LUSC_SurvivalPred
+from modules.task_modules.tcga_brca_survival_pred import TCGA_BRCA_SurvivalPred
+from modules.task_modules.tcga_kirc_survival_pred import TCGA_KIRC_SurvivalPred
+from modules.task_modules.tcga_blca_survival_pred import TCGA_BLCA_SurvivalPred
+from modules.task_modules.tcga_ucec_survival_pred import TCGA_UCEC_SurvivalPred
+
+# --- Fusion Modules
+from modules.fusion_modules.i2moe_fusion import I2MoEFusionModule
+from modules.fusion_modules.simple_fusion import SimpleFusion
+from modules.fusion_modules.healnet_fusion import HealNetFusionModule
+from modules.fusion_modules.hgcn_fusion import HGCNFusionModule
+from modules.fusion_modules.dimaf_fusion import DIMAFFusionModule
+from modules.fusion_modules.surv_path import SurvPath
+from modules.fusion_modules.MedKGAT_fusion import MedKGATFusion 
+from modules.fusion_modules.MedKGAT_fusion_without_intra import MedKGATFusion_without_intra
+from modules.fusion_modules.MedKGAT_fusion_without_inter import MedKGATFusion_without_inter
+from modules.fusion_modules.MedKGAT_fusion_no_loss import MedKGATFusion_no_loss
+from modules.fusion_modules.MedKGAT_fusion_no_edge import MedKGATFusion_no_edge
+from modules.fusion_modules.MedKGAT_fusion_only_msa import MedKGATFusion_group_msa
+from modules.fusion_modules.MedKGAT_fusion_dropout import MedKGATFusion_dropout
+from modules.fusion_modules.MedKGAT_fusion_dropout2 import MedKGATFusion_dropout2
+from modules.fusion_modules.MedKGAT_fusion_dropout3 import MedKGATFusion_dropout3
+from modules.fusion_modules.MedKGAT_fusion_dropout4 import MedKGATFusion_dropout4
+from modules.fusion_modules.MedKGAT_fusion_dropout5 import MedKGATFusion_dropout5
+from modules.fusion_modules.MedKGAT_fusion_dropout6 import MedKGATFusion_dropout6
+from modules.fusion_modules.MedKGAT_fusion_dropout7 import MedKGATFusion_dropout7
+from modules.fusion_modules.MedKGAT_fusion_dropout8 import MedKGATFusion_dropout8
+from modules.fusion_modules.MedKGAT_fusion_dropout9 import MedKGATFusion_dropout9
+from modules.fusion_modules.MedKGAT_fusion_dropout10 import MedKGATFusion_dropout10
+from modules.fusion_modules.MedKGAT_fusion_dropout11 import MedKGATFusion_dropout11
+from modules.fusion_modules.MedKGAT_fusion_dropout12 import MedKGATFusion_dropout12
+from modules.fusion_modules.MedKGAT_fusion_dropout13 import MedKGATFusion_dropout13
+from modules.fusion_modules.MedKGAT_fusion_dropout14 import MedKGATFusion_dropout14
+from modules.fusion_modules.MedKGAT_fusion_dropout15 import MedKGATFusion_dropout15
+from modules.fusion_modules.MedKGAT_fusion_dropout16 import MedKGATFusion_dropout16
+from modules.fusion_modules.MedKGAT_fusion_dropout17 import MedKGATFusion_dropout17
+from modules.fusion_modules.MedKGAT_fusion_dropout18 import MedKGATFusion_dropout18
+from modules.fusion_modules.MedKGAT_fusion_dropout19 import MedKGATFusion_dropout19
+from modules.fusion_modules.MedKGAT_fusion_dropout20 import MedKGATFusion_dropout20
+from modules.fusion_modules.mome_fusion import MOME_fusion
+
+
+# --- Common Modules ---
+from modules.base_modules.align_utils import AlignmentModule
+from modules.base_modules.aggregation_utils import masked_mean_pool
+from modules.base_modules.multimodal_vib import TokenWiseMultiModalVIB
+from modules.general_utils.discipline_masking import (
+    apply_missing_disciplines,
+    canonical_discipline_name,
+)
+
+
+def GetModel(args, dataset):
+    
+    if args.fusion_type == "hgcn_fusion":
+        return ModelInterfaceWithDeepSupervisionWeightedLoss(
+            args, 
+            dataset,
+            model_task=args.model_task, 
+            fusion_type=args.fusion_type
+        )
+
+
+    # with_multimodal_align
+    if 'medkgat_fusion' in args.fusion_type:
+        assert args.use_medical_knowledge == True, f"If you want to run random, else you must use medical knowledge"
+
+        return ModelInterfaceWithMedicalKnowledge(
+            args, 
+            dataset,
+            model_task=args.model_task, 
+            fusion_type=args.fusion_type
+        )
+    elif 'medkgat_random_fusion' in args.fusion_type:
+        args.use_medical_knowledge = False  # Asign False !!
+
+        return ModelInterfaceWithMedicalKnowledge(
+            args, 
+            dataset,
+            model_task=args.model_task, 
+            fusion_type='medkgat_fusion'
+        )
+
+    return ModelInterface(
+        args, 
+        dataset,
+        model_task=args.model_task, 
+        fusion_type=args.fusion_type
+    )
+
+
+
+class ModelInterface(nn.Module):
+
+    def __init__(self, args, dataset: Dataset, model_task: str = "multi_oscc", fusion_type: str = 'moe'):
+        super(ModelInterface, self).__init__()
+
+        assert model_task in [  # Tasks that the model can handle
+            "hancock",
+            "oscc_inhouse",
+            "oscc_inhouse_gelu",
+            "tcga_luad",
+            "tcga_lusc",
+            "tcga_brca",
+            "tcga_kirc",
+            "tcga_blca",
+            "tcga_ucec",
+        ], f"Unknown model task: {model_task}"
+
+        modalities = dataset.get_active_modalities()
+        assert len(modalities) > 0, f"Want at least one modality, but got no modalities passed in."
+        self.modalities = modalities
+        self.fusion_type = fusion_type
+        # Empty by default: ordinary training and evaluation are unchanged.
+        self._evaluation_missing_disciplines = set()
+        self._last_discipline_mask_audit = None
+
+        # --- 1. Instantiate taks sub-modules ---
+        # self.task_head should define: 
+        #   1. self.task_head.embed_dim, 
+        #   2. self.task_head.max_modalities_num
+        if model_task == "oscc_inhouse":
+            self.task_head = OSCCSurvivalPred(args, dataset=dataset)
+        elif model_task == "oscc_inhouse_gelu":
+            self.task_head = OSCCSurvivalPred_GELU(args, dataset=dataset)
+        elif model_task == "tcga_luad":
+            self.task_head = TCGA_LUAD_SurvivalPred(args, dataset=dataset)
+        elif model_task == "tcga_lusc":
+            self.task_head = TCGA_LUSC_SurvivalPred(args, dataset=dataset)
+        elif model_task == "tcga_brca":
+            self.task_head = TCGA_BRCA_SurvivalPred(args, dataset=dataset)
+        elif model_task == "tcga_kirc":
+            self.task_head = TCGA_KIRC_SurvivalPred(args, dataset=dataset)
+        elif model_task == "tcga_blca":
+            self.task_head = TCGA_BLCA_SurvivalPred(args, dataset=dataset)
+        elif model_task == "tcga_ucec":
+            self.task_head = TCGA_UCEC_SurvivalPred(args, dataset=dataset)
+        else:
+            raise ValueError(f"Unknown model task: {model_task}")
+
+        self.embed_dim = self.task_head.embed_dim
+        self.max_modalities = self.task_head.max_modalities_num
+        self.max_groups = self.task_head.max_groups_num
+
+        
+        # --- 2. Instantiate fusion sub-modules ---
+        
+        # --- 2. Instantiate fusion sub-modules ---
+        if self.fusion_type == 'i2moe':
+            self.fusion_module = I2MoEFusionModule(args, embed_dim=self.task_head.embed_dim, max_modalities=self.max_modalities)
+        elif self.fusion_type == 'healnet':
+            self.fusion_module = HealNetFusionModule(args, embed_dim=self.task_head.embed_dim, max_modalities=self.max_modalities)
+        elif self.fusion_type in ['concat', 'msa', 'lmf', 'gated']:
+            self.fusion_module = SimpleFusion(args, embed_dim=self.task_head.embed_dim, fusion_type=self.fusion_type, max_modalities=self.max_modalities)
+        elif self.fusion_type == 'hgcn_fusion':
+            self.fusion_module = HGCNFusionModule(args, embed_dim=self.task_head.embed_dim, max_modalities=self.max_modalities)
+        elif self.fusion_type == "dimaf_fusion":
+            self.fusion_module = DIMAFFusionModule(args, embed_dim=self.task_head.embed_dim, max_modalities=self.max_modalities)
+        elif self.fusion_type == "surv_path":
+            self.fusion_module = SurvPath(args, embed_dim=self.task_head.embed_dim, max_modalities=self.max_modalities)
+        elif self.fusion_type == 'mome_fusion':
+            self.fusion_module = MOME_fusion(args, embed_dim=self.task_head.embed_dim, max_modalities=self.max_modalities)
+        elif self.fusion_type == 'medkgat_fusion':
+            self.fusion_module = MedKGATFusion(args, embed_dim=self.task_head.embed_dim, max_modalities=self.max_modalities, max_groups=self.max_groups)
+        elif self.fusion_type == 'medkgat_fusion_msa':
+            self.fusion_module = MedKGATFusion_group_msa(args, embed_dim=self.task_head.embed_dim, max_modalities=self.max_modalities, max_groups=self.max_groups)
+        elif self.fusion_type == 'medkgat_fusion_no_loss':
+            self.fusion_module = MedKGATFusion_no_loss(args, embed_dim=self.task_head.embed_dim, max_modalities=self.max_modalities, max_groups=self.max_groups)
+        elif self.fusion_type == 'medkgat_fusion_without_intra':
+            self.fusion_module = MedKGATFusion_without_intra(args, embed_dim=self.task_head.embed_dim, max_modalities=self.max_modalities)
+        elif self.fusion_type == 'medkgat_fusion_without_inter':
+            self.fusion_module = MedKGATFusion_without_inter(args, embed_dim=self.task_head.embed_dim, max_modalities=self.max_modalities)
+        elif self.fusion_type == 'medkgat_fusion_no_edge':
+            self.fusion_module = MedKGATFusion_no_edge(args, embed_dim=self.task_head.embed_dim, max_modalities=self.max_modalities)
+        elif self.fusion_type == 'medkgat_fusion_dropout':
+            self.fusion_module = MedKGATFusion_dropout(args, embed_dim=self.task_head.embed_dim, max_modalities=self.max_modalities)
+        elif self.fusion_type == 'medkgat_fusion_dropout2':
+            self.fusion_module = MedKGATFusion_dropout2(args, embed_dim=self.task_head.embed_dim, max_modalities=self.max_modalities)
+        elif self.fusion_type == 'medkgat_fusion_dropout3':
+            self.fusion_module = MedKGATFusion_dropout3(args, embed_dim=self.task_head.embed_dim, max_modalities=self.max_modalities)
+        elif self.fusion_type == 'medkgat_fusion_dropout4':
+            self.fusion_module = MedKGATFusion_dropout4(args, embed_dim=self.task_head.embed_dim, max_modalities=self.max_modalities)
+        elif self.fusion_type == 'medkgat_fusion_dropout5':
+            self.fusion_module = MedKGATFusion_dropout5(args, embed_dim=self.task_head.embed_dim, max_modalities=self.max_modalities)
+        elif self.fusion_type == 'medkgat_fusion_dropout6':
+            self.fusion_module = MedKGATFusion_dropout6(args, embed_dim=self.task_head.embed_dim, max_modalities=self.max_modalities)
+        elif self.fusion_type == 'medkgat_fusion_dropout7':
+            self.fusion_module = MedKGATFusion_dropout7(args, embed_dim=self.task_head.embed_dim, max_modalities=self.max_modalities)
+        elif self.fusion_type == 'medkgat_fusion_dropout8':
+            self.fusion_module = MedKGATFusion_dropout8(args, embed_dim=self.task_head.embed_dim, max_modalities=self.max_modalities)
+        elif self.fusion_type == 'medkgat_fusion_dropout9':
+            self.fusion_module = MedKGATFusion_dropout9(args, embed_dim=self.task_head.embed_dim, max_modalities=self.max_modalities)
+        elif self.fusion_type == 'medkgat_fusion_dropout10':
+            self.fusion_module = MedKGATFusion_dropout10(args, embed_dim=self.task_head.embed_dim, max_modalities=self.max_modalities)
+        elif self.fusion_type == 'medkgat_fusion_dropout11':
+            self.fusion_module = MedKGATFusion_dropout11(args, embed_dim=self.task_head.embed_dim, max_modalities=self.max_modalities)
+        elif self.fusion_type == 'medkgat_fusion_dropout12':
+            self.fusion_module = MedKGATFusion_dropout12(args, embed_dim=self.task_head.embed_dim, max_modalities=self.max_modalities)
+        elif self.fusion_type == 'medkgat_fusion_dropout13':
+            self.fusion_module = MedKGATFusion_dropout13(args, embed_dim=self.task_head.embed_dim, max_modalities=self.max_modalities)
+        elif self.fusion_type == 'medkgat_fusion_dropout14':
+            self.fusion_module = MedKGATFusion_dropout14(args, embed_dim=self.task_head.embed_dim, max_modalities=self.max_modalities)
+        elif self.fusion_type == 'medkgat_fusion_dropout15':
+            self.fusion_module = MedKGATFusion_dropout15(args, embed_dim=self.task_head.embed_dim, max_modalities=self.max_modalities)
+        elif self.fusion_type == 'medkgat_fusion_dropout16':
+            self.fusion_module = MedKGATFusion_dropout16(args, embed_dim=self.task_head.embed_dim, max_modalities=self.max_modalities)
+        elif self.fusion_type == 'medkgat_fusion_dropout17':
+            self.fusion_module = MedKGATFusion_dropout17(args, embed_dim=self.task_head.embed_dim, max_modalities=self.max_modalities)
+        elif self.fusion_type == 'medkgat_fusion_dropout18':
+            self.fusion_module = MedKGATFusion_dropout18(args, embed_dim=self.task_head.embed_dim, max_modalities=self.max_modalities)
+        elif self.fusion_type == 'medkgat_fusion_dropout19':
+            self.fusion_module = MedKGATFusion_dropout19(args, embed_dim=self.task_head.embed_dim, max_modalities=self.max_modalities)
+        elif self.fusion_type == 'medkgat_fusion_dropout20':
+            self.fusion_module = MedKGATFusion_dropout20(args, embed_dim=self.task_head.embed_dim, max_modalities=self.max_modalities)
+        else:
+            raise ValueError(f"Unknown fusion type: {self.fusion_type}")
+
+    def set_evaluation_missing_disciplines(self, disciplines):
+        """Configure an opt-in locked-model test-time intervention.
+
+        This setting is consumed only by the medical-knowledge model interface.
+        It changes no parameters and should be used with ``model.eval()``.
+        """
+        self._evaluation_missing_disciplines = {
+            canonical_discipline_name(name)
+            for name in (disciplines or [])
+            if str(name).strip()
+        }
+        self._last_discipline_mask_audit = None
+
+    def clear_evaluation_missing_disciplines(self):
+        self.set_evaluation_missing_disciplines([])
+
+    @property
+    def last_discipline_mask_audit(self):
+        return self._last_discipline_mask_audit
+
+    def forward(self, batch_size, data_dicts: List[Dict]):
+        
+        device = next(self.parameters()).device
+
+        # --- Step 1: Unimodal Encoding ---
+        encodings = self.task_head.encode(data_dicts)
+        all_embeddings, all_masks = encodings['embeddings'], encodings['masks']
+
+        # Check the data type of tensor
+        all_embeddings = [e.to(torch.float) if e is not None else None for e in all_embeddings]
+        all_masks = [m.to(torch.bool) if m is not None else None for m in all_masks]
+        assert len(all_embeddings) == self.max_modalities, f"Expected {self.max_modalities} embeddings, got {len(all_embeddings)}"
+        
+        # Filter out None embeddings and corresponding masks for fusion
+        present_embeddings = [e for e in all_embeddings if e is not None]
+        present_masks = [m for e, m in zip(all_embeddings, all_masks) if e is not None]
+        num_present = len(present_embeddings)
+        assert num_present > 0, "No embeddings present for fusion and final prediction"
+    
+        # --- Step 2: Multimodal Fusion ---
+        assert num_present > 1 or self.fusion_type == 'msa', "At least two modalities are required for fusion or use MSA fusion which can handle single modality."
+        fusion_output = self.fusion_module(embeddings=all_embeddings, masks=all_masks)
+        fused_embedding = fusion_output["fused_embedding"]
+        fusion_losses_dict = fusion_output.get("loss_dict") or {}
+        # Fusion modules historically use either ``total_loss`` (for example,
+        # I2MoE) or ``total`` for their aggregate auxiliary objective.
+        total_fusion_loss = fusion_losses_dict.get(
+            'total_loss',
+            fusion_losses_dict.get('total', torch.tensor(0.0, device=device))
+        )
+        
+        # --- Step 3: Multimodal Task Prediction ---
+        assert fused_embedding.dim() == 2, f"Fused embedding must be a 2D tensor, shaping in (batch_size, embed_dim), but got {fused_embedding.shape}"
+
+        # Create patient-wise mask: if any modality is present for a patient, mark as True
+        present_masks = [m.to(device).bool() for m in present_masks if m is not None]
+        if len(present_masks) == 0:
+            patient_wise_mask = torch.zeros(batch_size, device=device, dtype=torch.bool)
+        else:
+            #  mask.any(dim=1) -> (batch,), stack -> (num_mods, batch), any(dim=0) -> (batch,)
+            patient_wise_mask = torch.stack([m.any(dim=1) for m in present_masks], dim=0).any(dim=0).bool()
+
+        final_output = self.task_head.decode(fused_embedding, patient_wise_mask, data_dicts)
+        multimodal_task_loss = final_output['loss']
+        final_logits = final_output['logits']
+
+        # --- Step 4: Combine All Losses, then return logits and all loss components for logging ---
+        total_loss = multimodal_task_loss + total_fusion_loss
+        # all_losses = {'total_loss': total_loss, 'fusion_loss': total_fusion_loss}
+        all_losses = {'total_loss': total_loss, 'fusion_loss': total_fusion_loss, 'task_loss': multimodal_task_loss}  # For detailed logging
+        all_losses.update({f'fusion_{k}': v for k, v in fusion_losses_dict.items() if 'total' not in k})
+        
+        return {"logits": final_logits, "losses": all_losses}
+
+
+    
+
+
+class ModelInterfaceWithDeepSupervision(ModelInterface):
+    def __init__(self, args, dataset: Dataset, model_task: str = "multi_oscc", fusion_type: str = 'moe'):
+        super(ModelInterfaceWithDeepSupervision, self).__init__(args, dataset, model_task, fusion_type)
+
+    def forward(self, batch_size, data_dicts: List[Dict]):
+        device = next(self.parameters()).device
+
+        # --- Step 1: Unimodal Encoding ---
+        encodings = self.task_head.encode(data_dicts)
+        all_embeddings, all_masks = encodings['embeddings'], encodings['masks']
+   
+        # Check the data type of tensor
+        all_embeddings = [e.to(torch.float) if e is not None else None for e in all_embeddings]
+        all_masks = [m.to(torch.bool) if m is not None else None for m in all_masks]
+        
+        # Filter out None embeddings and corresponding masks for fusion
+        present_embeddings = [e for e in all_embeddings if e is not None]
+        present_masks = [m for e, m in zip(all_embeddings, all_masks) if e is not None]
+        num_present = len(present_embeddings)
+        assert num_present > 0, "No embeddings present for fusion and final prediction"
+
+        # --- Step 2: Multimodal Fusion ---
+        assert num_present > 1 or self.fusion_type == 'msa', "At least two modalities are required for fusion or use MSA fusion which can handle single modality."
+        fusion_output = self.fusion_module(embeddings=all_embeddings, masks=all_masks, task_head=self.task_head, batch=data_dicts)
+        fused_embedding = fusion_output["fused_embedding"]
+        fusion_losses_dict = fusion_output.get("loss_dict") or {}
+        total_fusion_loss = fusion_losses_dict.get('total_loss', torch.tensor(0.0, device=device))
+        
+        # --- Step 3: Multimodal Task Prediction ---
+        assert fused_embedding.dim() == 2, f"Fused embedding must be a 2D tensor, shaping in (batch_size, embed_dim), but got {fused_embedding.shape}"
+
+        # Create patient-wise mask: if any modality is present for a patient, mark as True
+        present_masks = [m.to(device).bool() for m in present_masks if m is not None]
+        if len(present_masks) == 0:
+            patient_wise_mask = torch.zeros(batch_size, device=device, dtype=torch.bool)
+        else:
+            #  mask.any(dim=1) -> (batch,), stack -> (num_mods, batch), any(dim=0) -> (batch,)
+            patient_wise_mask = torch.stack([m.any(dim=1) for m in present_masks], dim=0).any(dim=0)
+
+        final_output = self.task_head.decode(fused_embedding, patient_wise_mask, data_dicts)
+        multimodal_task_loss = final_output['loss']
+        final_logits = final_output['logits']
+
+        # --- Step 4: Combine All Losses, then return logits and all loss components for logging ---
+        total_loss = multimodal_task_loss + total_fusion_loss
+        all_losses = {'total_loss': total_loss, 'fusion_loss': total_fusion_loss,  'task_loss': multimodal_task_loss}  # For detailed logging
+        all_losses.update({f'fusion_{k}': v for k, v in fusion_losses_dict.items() if 'total' not in k})
+        
+        return {"logits": final_logits, "losses": all_losses}
+    
+
+
+class ModelInterfaceWithDeepSupervisionWeightedLoss(ModelInterface):
+    def __init__(self, args, dataset: Dataset, model_task: str = "multi_oscc", fusion_type: str = 'moe'):
+        super(ModelInterfaceWithDeepSupervisionWeightedLoss, self).__init__(args, dataset, model_task, fusion_type)
+
+    def forward(self, batch_size, data_dicts: List[Dict]):
+        device = next(self.parameters()).device
+
+        # --- Step 1: Unimodal Encoding ---
+        encodings = self.task_head.encode(data_dicts)
+        all_embeddings, all_masks = encodings['embeddings'], encodings['masks']
+        # assert len(all_embeddings) == 2, "KLfusion requires two modalities"
+
+        # Check the data type of tensor
+        all_embeddings = [e.to(torch.float) if e is not None else None for e in all_embeddings]
+        all_masks = [m.to(torch.bool) if m is not None else None for m in all_masks]
+        
+        # Filter out None embeddings and corresponding masks for fusion
+        present_embeddings = [e for e in all_embeddings if e is not None]
+        present_masks = [m for e, m in zip(all_embeddings, all_masks) if e is not None]
+        num_present = len(present_embeddings)
+        assert num_present > 0, "No embeddings present for fusion and final prediction"
+
+        # --- Step 2: Multimodal Fusion ---
+        assert num_present > 1 or self.fusion_type == 'msa', "At least two modalities are required for fusion or use MSA fusion which can handle single modality."
+        fusion_output = self.fusion_module(embeddings=all_embeddings, masks=all_masks, task_head=self.task_head, batch=data_dicts)
+        fused_embedding = fusion_output["fused_embedding"]
+        task_loss_weights = fusion_output.get('weights', torch.ones(batch_size, device=device))
+        fusion_losses_dict = fusion_output.get("loss_dict") or {}
+        total_fusion_loss = fusion_losses_dict.get('total_loss', torch.tensor(0.0, device=device))
+        
+        # --- Step 3: Multimodal Task Prediction ---
+        assert fused_embedding.dim() == 2, f"Fused embedding must be a 2D tensor, shaping in (batch_size, embed_dim), but got {fused_embedding.shape}"
+
+        # Create patient-wise mask: if any modality is present for a patient, mark as True
+        present_masks = [m.to(device).bool() for m in present_masks if m is not None]
+        if len(present_masks) == 0:
+            patient_wise_mask = torch.zeros(batch_size, device=device, dtype=torch.bool)
+        else:
+            #  mask.any(dim=1) -> (batch,), stack -> (num_mods, batch), any(dim=0) -> (batch,)
+            patient_wise_mask = torch.stack([m.any(dim=1) for m in present_masks], dim=0).any(dim=0)
+
+        final_output = self.task_head.decode(fused_embedding, patient_wise_mask, data_dicts)
+        assert final_output['loss_tensor'].shape == task_loss_weights.shape, f"Expect final_output['loss_tensor'].shape == task_loss_weights.shape, but got final_output['loss_tensor'] = {final_output['loss_tensor'].shape}, and  task_loss_weights = {task_loss_weights.shape}."
+        multimodal_task_loss = torch.mul(final_output['loss_tensor'], task_loss_weights).mean()
+        final_logits = final_output['logits']
+
+        # --- Step 4: Combine All Losses, then return logits and all loss components for logging ---
+        total_loss = multimodal_task_loss + total_fusion_loss
+        all_losses = {'total_loss': total_loss, 'fusion_loss': total_fusion_loss,  'task_loss': multimodal_task_loss}  # For detailed logging
+        all_losses.update({f'fusion_{k}': v for k, v in fusion_losses_dict.items() if 'total' not in k})
+        
+        return {"logits": final_logits, "losses": all_losses}
+
+
+
+class ModelInterfaceWithMedicalKnowledge(ModelInterface):
+    def __init__(self, args, dataset: Dataset, model_task: str = "multi_oscc", fusion_type: str = 'moe'):
+        super(ModelInterfaceWithMedicalKnowledge, self).__init__(args, dataset, model_task, fusion_type)
+    
+    def forward(self, batch_size, data_dicts: List[Dict]):
+
+        device = next(self.parameters()).device
+
+        # --- Step 1: Unimodal Encoding ---
+        encodings = self.task_head.encode(data_dicts)
+        if self._evaluation_missing_disciplines:
+            if self.training:
+                raise RuntimeError(
+                    "Test-time discipline masking requires model.eval(); "
+                    "it must never be used during checkpoint training."
+                )
+            encodings, self._last_discipline_mask_audit = apply_missing_disciplines(
+                encodings=encodings,
+                active_modalities=self.task_head.active_modalities,
+                missing_disciplines=self._evaluation_missing_disciplines,
+            )
+        else:
+            self._last_discipline_mask_audit = None
+        all_embeddings, all_masks, medical_knowledge, medical_knowledge_mask, modalities_groups, groups_relationships = \
+            encodings['embeddings'], encodings['masks'], encodings['medical_knowledge'], \
+                encodings['medical_knowledge_mask'], encodings['modalities_groups'], encodings['groups_relationships']
+
+        # Check the data type of tensor
+        all_embeddings = [e.to(torch.float) if e is not None else None for e in all_embeddings]
+        all_masks = [m.to(torch.bool) if m is not None else None for m in all_masks]
+        
+        # Filter out None embeddings and corresponding masks for fusion
+        present_indices = [i for i, e in enumerate(all_embeddings) if e is not None]
+        present_embeddings = [e for e in all_embeddings if e is not None]
+        present_masks = [m for e, m in zip(all_embeddings, all_masks) if e is not None]
+        num_present = len(present_embeddings)
+        assert num_present > 0, "No embeddings present for fusion and final prediction"
+
+        for e in present_embeddings:
+            assert not torch.any(torch.isnan(e)).item(), "Embedding contains NaN values"
+
+        # --- Step 2: Multimodal Fusion ---
+        assert num_present > 1 or self.fusion_type == 'msa', "At least two modalities are required for fusion or use MSA fusion which can handle single modality."
+        fusion_output = self.fusion_module(
+            embeddings=all_embeddings, 
+            masks=all_masks, 
+            embeddings_groups=modalities_groups, 
+            groups_relationships=groups_relationships,
+            fusion_knowledge=medical_knowledge, 
+            fusion_knowledge_mask=medical_knowledge_mask
+        )  
+        fused_embedding = fusion_output["fused_embedding"]
+        fusion_losses_dict = fusion_output.get("loss_dict") or {}
+        total_fusion_loss = fusion_losses_dict.get('total_loss', torch.tensor(0.0, device=device))
+
+        assert not torch.any(torch.isnan(fused_embedding)).item(), "Fused embedding contains NaN values"
+        
+        # --- Step 3: Multimodal Task Prediction ---
+        assert fused_embedding.dim() == 2, f"Fused embedding must be a 2D tensor, shaping in (batch_size, embed_dim), but got {fused_embedding.shape}"
+
+        # Create patient-wise mask: if any modality is present for a patient, mark as True
+        present_masks = [m.to(device).bool() for m in present_masks if m is not None]
+        if len(present_masks) == 0:
+            patient_wise_mask = torch.zeros(batch_size, device=device, dtype=torch.bool)
+        else:
+            #  mask.any(dim=1) -> (batch,), stack -> (num_mods, batch), any(dim=0) -> (batch,)
+            patient_wise_mask = torch.stack([m.any(dim=1) for m in present_masks], dim=0).any(dim=0)
+
+        final_output = self.task_head.decode(fused_embedding, patient_wise_mask, data_dicts)
+        multimodal_task_loss = final_output['loss']
+        final_logits = final_output['logits']
+
+        # --- Step 4: Combine All Losses, then return logits and all loss components for logging ---
+        total_loss = multimodal_task_loss + total_fusion_loss
+
+        all_losses = {'total_loss': total_loss, 'fusion_loss': total_fusion_loss, 'task_loss': multimodal_task_loss}  # For detailed logging
+        all_losses.update({f'fusion_{k}': v for k, v in fusion_losses_dict.items() if 'total' not in k})
+        
+        return {"logits": final_logits, "losses": all_losses}
